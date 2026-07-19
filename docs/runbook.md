@@ -30,17 +30,26 @@ Resultados medidos (2026-07-19, laptop corporativa estándar):
 
 ## 2. Despliegue en Nibiru Testnet-2 (EVM, chain id 6911)
 
-**Prerrequisito (paso humano)**: clave con fondos del faucet
-[app.nibiru.fi/faucet](https://app.nibiru.fi/faucet), exportada como
-`DEPLOYER_PRIVATE_KEY` (copiar `.env.example` → `.env`).
+**Prerrequisito (paso humano)**: clave con **≥ 25 NIBI** del faucet
+[app.nibiru.fi/faucet](https://app.nibiru.fi/faucet) (pedir varias veces si
+dispensa de a 10), exportada como `DEPLOYER_PRIVATE_KEY` (`.env`).
+
+**Lecciones de la cadena (aprendidas en el primer despliegue, 2026-07-19):**
+1. **`evm_version = "paris"` es obligatorio** (ya fijado en foundry.toml): la
+   EVM de Nibiru es pre-Shanghai — el bytecode Cancun por defecto de solc
+   (PUSH0/MCOPY) muere on-chain con opcode inválido quemando todo el gas.
+2. **`--slow` es obligatorio**: el mempool Cosmos descarta ráfagas de txs con
+   nonces consecutivos; hay que enviar de a una esperando cada recibo.
+3. **El gas NO es gratis** aunque `eth_gasPrice` devuelva 0: el nodo cobra
+   ~1 μNIBI/gas como precio mínimo interno. Deploy completo ≈ 16M gas ≈ 16 NIBI.
 
 ```bash
 cd contracts-evm
 # La raíz del roster real la publica el emisor; para el piloto usar la demo:
-# (scripts/src/roster.ts → buildDemoRoster imprime la raíz)
+# (el preflight la imprime: pnpm --filter @noirlend/scripts run preflight:testnet)
 ROSTER_ROOT=0x<raiz> forge script script/DeployTestnet.s.sol \
   --rpc-url https://evm-rpc.testnet-2.nibiru.fi \
-  --private-key $DEPLOYER_PRIVATE_KEY --broadcast
+  --private-key $DEPLOYER_PRIVATE_KEY --broadcast --slow
 # → deployments/testnet.json (commitear: son direcciones públicas)
 ```
 

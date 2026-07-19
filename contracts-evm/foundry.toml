@@ -4,6 +4,9 @@ out = "out"
 libs = ["dependencies"]
 test = "test"
 solc_version = "0.8.28"
+# La EVM de Nibiru es pre-Shanghai (set de precompilados Berlin): el bytecode
+# Cancun por defecto (PUSH0/MCOPY) revienta on-chain con opcode inválido.
+evm_version = "paris"
 optimizer = true
 optimizer_runs = 200
 remappings = [

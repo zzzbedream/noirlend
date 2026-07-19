@@ -13,8 +13,12 @@ import { buildDemoRoster } from './roster.ts';
 
 const TESTNET_RPC = process.env['NIBIRU_TESTNET_EVM_RPC'] ?? 'https://evm-rpc.testnet-2.nibiru.fi';
 const TESTNET_CHAIN_ID = 6911;
-/** Colchón mínimo para el deploy EVM completo (~15–20M gas). */
-const MIN_BALANCE_WEI = 5n * 10n ** 16n; // 0.05 NIBI
+/**
+ * Colchón mínimo para el deploy EVM completo. Medido en testnet-2: el nodo
+ * cobra ~1 μNIBI/gas (aunque eth_gasPrice reporte 0) y el deploy usa ~16M gas
+ * ⇒ ~16 NIBI + margen de headroom por límites upfront.
+ */
+const MIN_BALANCE_WEI = 20n * 10n ** 18n; // 20 NIBI
 
 interface Check {
   name: string;
@@ -83,7 +87,9 @@ try {
 }
 
 // ── 4. Clave del deployer ───────────────────────────────────────────
-const rawKey = process.env['DEPLOYER_PRIVATE_KEY']?.trim() ?? '';
+let rawKey = process.env['DEPLOYER_PRIVATE_KEY']?.trim() ?? '';
+// Tolerancia: aceptar la clave sin el prefijo 0x.
+if (/^[0-9a-fA-F]{64}$/.test(rawKey)) rawKey = `0x${rawKey}`;
 let deployerAddress: `0x${string}` | undefined;
 if (/^0x[0-9a-fA-F]{64}$/.test(rawKey)) {
   deployerAddress = privateKeyToAccount(rawKey as `0x${string}`).address;
