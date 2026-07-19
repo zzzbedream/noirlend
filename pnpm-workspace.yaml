@@ -1,0 +1,7 @@
+packages:
+  - tools/merkle
+  - scripts
+  - app
+allowBuilds:
+  esbuild: true
+  msgpackr-extract: true

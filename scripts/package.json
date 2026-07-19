@@ -1,0 +1,27 @@
+{
+  "name": "@noirlend/scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Toolchain ZK de NoirLend: compilación del circuito, generación del verificador Solidity y fixtures de pruebas reales",
+  "scripts": {
+    "build:circuit": "tsx src/compile.ts",
+    "gen:verifier": "tsx src/generate-verifier.ts",
+    "gen:fixtures": "tsx src/gen-fixtures.ts",
+    "deploy:local": "tsx src/deploy-local.ts",
+    "e2e:local": "tsx src/e2e-local.ts",
+    "preflight:testnet": "tsx src/preflight.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aztec/bb.js": "5.0.1",
+    "@noir-lang/noir_js": "1.0.0-beta.22",
+    "@noirlend/merkle": "workspace:*",
+    "viem": "^2.55.2"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}

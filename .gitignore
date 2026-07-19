@@ -1,0 +1,43 @@
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Env / secrets — NUNCA commitear claves
+.env
+.env.*
+!.env.example
+
+# ═══════════════════════════════════════════════════════════════════
+# PRIVADO — material interno del equipo (pitch, respuestas del grant,
+# checklists con datos operativos). JAMÁS se publica ni se commitea.
+# ═══════════════════════════════════════════════════════════════════
+internal/
+
+# Foundry
+contracts-evm/out/
+contracts-evm/cache/
+contracts-evm/broadcast/**/dry-run/
+# broadcasts locales de anvil (los de testnet/mainnet SÍ se commitean)
+contracts-evm/broadcast/*/31337/
+
+# Rust / CosmWasm
+target/
+contracts-wasm/artifacts/
+
+# Noir build artifacts (se regeneran con build:circuit)
+circuits/kyc_membership/target/
+
+# Fixtures generados (se regeneran con gen:fixtures)
+contracts-evm/test/fixtures/*.json
+
+# Despliegues efímeros y artefactos de la app
+contracts-evm/deployments/local.json
+app/public/deployment.json
+app/public/roster.json
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,45 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["dependencies"]
+test = "test"
+solc_version = "0.8.28"
+optimizer = true
+optimizer_runs = 200
+remappings = [
+    "@openzeppelin/contracts/=dependencies/@openzeppelin-contracts-5.4.0/",
+    "forge-std/=dependencies/forge-std-1.14.0/src/",
+]
+fs_permissions = [
+    { access = "read", path = "./test/fixtures" },
+    { access = "read-write", path = "./deployments" },
+]
+
+# El HonkVerifier autogenerado supera el límite EIP-170 sin via-ir en algunos
+# circuitos; activar solo si el size-check falla (ver perfil verifier).
+# via_ir = true
+
+[profile.ci]
+fuzz = { runs = 1024 }
+invariant = { runs = 512, depth = 32 }
+
+# Perfil para Slither: excluye el HonkVerifier autogenerado (rompe el parser
+# de slither) y los tests. El Gateway solo depende de interfaces/IVerifier.sol.
+[profile.slither]
+skip = ["src/Verifier.sol", "test/**", "script/**"]
+
+[fuzz]
+runs = 256
+
+[invariant]
+runs = 128
+depth = 16
+fail_on_revert = false
+
+[dependencies]
+"@openzeppelin-contracts" = "5.4.0"
+forge-std = "1.14.0"
+
+[soldeer]
+remappings_generate = true
+remappings_location = "txt"

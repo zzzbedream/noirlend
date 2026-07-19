@@ -1,0 +1,20 @@
+{
+  "name": "@noirlend/merkle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Árbol de Merkle Poseidon2 compartido entre el emisor KYC, los tests y la dApp (misma hash que el circuito Noir)",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aztec/bb.js": "5.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}

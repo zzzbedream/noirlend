@@ -1,0 +1,27 @@
+[package]
+name = "noirlend-registry"
+description = "Registro de cumplimiento KYC de NoirLend: raíz de Merkle del emisor, épocas y nullifiers (anti doble-uso). El estado vive en la Wasm VM de Nibiru para capturar fees vía x/devgas."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Deshabilita los entry points para poder usarse como librería (tests).
+library = []
+
+[dependencies]
+# cosmwasm-std 1.5: máxima compatibilidad con el wasmd de Nibiru.
+cosmwasm-std = "1.5"
+cosmwasm-schema = "1.5"
+cw-storage-plus = "1.2"
+cw2 = "1.1"
+schemars = "0.8"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+thiserror = "1.0"
+
+[dev-dependencies]
+cw-multi-test = "0.20"

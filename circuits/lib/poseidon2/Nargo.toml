@@ -1,0 +1,4 @@
+[package]
+name = "poseidon"
+type = "lib"
+authors = ["noir-lang (vendored por NoirLend)"]

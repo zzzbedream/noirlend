@@ -1,0 +1,18 @@
+{
+  "name": "noirlend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NoirLend — middleware de liquidez institucional ZK sobre Nibiru (gateway KYC con pruebas Noir)",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:circuit": "pnpm --filter @noirlend/scripts run build:circuit",
+    "gen:verifier": "pnpm --filter @noirlend/scripts run gen:verifier",
+    "gen:fixtures": "pnpm --filter @noirlend/scripts run gen:fixtures",
+    "test:zk": "pnpm --filter @noirlend/merkle test && pnpm --filter @noirlend/scripts test",
+    "test:evm": "forge test --root contracts-evm",
+    "test:wasm": "cargo test --manifest-path contracts-wasm/Cargo.toml"
+  }
+}

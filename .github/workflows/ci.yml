@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  NOIR_VERSION: 1.0.0-beta.22
+
+jobs:
+  zk-evm:
+    name: Circuito ZK + Contratos EVM
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Instalar nargo
+        run: |
+          curl -sL https://raw.githubusercontent.com/noir-lang/noirup/main/install | bash
+          ~/.nargo/bin/noirup --version $NOIR_VERSION
+          echo "$HOME/.nargo/bin" >> $GITHUB_PATH
+
+      - name: Tests nativos del circuito
+        run: nargo test
+        working-directory: circuits/kyc_membership
+
+      - name: Compilar circuito
+        run: pnpm --filter @noirlend/scripts run build:circuit
+
+      - name: Tests del árbol de Merkle
+        run: pnpm --filter @noirlend/merkle test
+
+      - name: Tests JS del circuito (roundtrip prove/verify)
+        run: pnpm --filter @noirlend/scripts test
+
+      - name: Verifier.sol regenerado == committeado (anti-drift)
+        run: |
+          pnpm --filter @noirlend/scripts run gen:verifier
+          git diff --exit-code contracts-evm/src/Verifier.sol
+
+      - name: Generar fixtures ZK para Foundry
+        run: pnpm --filter @noirlend/scripts run gen:fixtures
+
+      - uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Instalar dependencias soldeer
+        run: forge soldeer install
+        working-directory: contracts-evm
+
+      - name: Tests Foundry (perfil ci)
+        run: FOUNDRY_PROFILE=ci forge test -vv
+        working-directory: contracts-evm
+
+      - name: Slither
+        run: |
+          pip install slither-analyzer
+          FOUNDRY_PROFILE=slither slither . --exclude-informational --exclude-low --fail-medium
+        working-directory: contracts-evm
+
+  wasm:
+    name: Registry CosmWasm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: contracts-wasm
+      - name: Clippy (warnings = errores)
+        run: cargo clippy --all-targets -- -D warnings
+        working-directory: contracts-wasm
+      - name: Tests
+        run: cargo test
+        working-directory: contracts-wasm
+      - name: Build wasm
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo build --release --target wasm32-unknown-unknown -p noirlend-registry
+        working-directory: contracts-wasm
+
+  app:
+    name: dApp institucional
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Instalar nargo + compilar circuito (artefacto para el worker)
+        run: |
+          curl -sL https://raw.githubusercontent.com/noir-lang/noirup/main/install | bash
+          ~/.nargo/bin/noirup --version $NOIR_VERSION
+          echo "$HOME/.nargo/bin" >> $GITHUB_PATH
+          pnpm --filter @noirlend/scripts run build:circuit
+      - name: Typecheck + build de producción
+        run: pnpm --filter @noirlend/app run build
