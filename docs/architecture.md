@@ -197,6 +197,12 @@ La [documentación MultiVM de Nibiru](https://nibiru.fi/docs/ecosystem/wasm/wasm
 
 ## 7. Estado de implementación (actualizado 2026-07-19)
 
+> **🟢 DESPLEGADO EN NIBIRU TESTNET-2 (chain id 6911).** El flujo completo está
+> demostrado con transacciones reales — depósito con prueba ZK verificada
+> on-chain ([`0xd06b503d…`](https://testnet.nibiscan.io/tx/0xd06b503d9ea85bd0c8479173beea35278d7d3238ff45324a512a844810507b84),
+> 2,533,882 gas), replay revertido y retiro. Direcciones y evidencia completas
+> en [deployment-testnet.md](deployment-testnet.md).
+
 La arquitectura de este documento está **construida y verificada** en el monorepo:
 
 | Componente | Implementación | Verificación |

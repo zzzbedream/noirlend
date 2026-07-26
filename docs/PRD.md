@@ -135,7 +135,7 @@ Cuatro hitos alineados con la política de desembolso por hitos/KPIs del [progra
 | Métrica | Definición | Target MVP |
 |---|---|---|
 | **KPI principal** | Volumen institucional enrutado (USDC puenteado; NUSD opcional) | $1M TVL |
-| **KPI de eficiencia** | Costo medio de gas en NIBI por verificación UltraHonk on-chain | ✅ **Baseline medido: 2,627,976 gas** por `verify()` (3.58M el depósito E2E) — margen ~91% vs. bloque de 30M |
+| **KPI de eficiencia** | Costo medio de gas en NIBI por verificación UltraHonk on-chain | ✅ **Medido en Nibiru testnet-2 real: 2,533,882 gas** por depósito (verify + nullifier + routing) — [tx on-chain](https://testnet.nibiscan.io/tx/0xd06b503d9ea85bd0c8479173beea35278d7d3238ff45324a512a844810507b84) |
 | **Métrica de seguridad** | Ratio de transacciones rechazadas por fallo criptográfico en la validación del nullifier (anti doble-uso del identificador ZK) | 100% de dobles usos rechazados; 0 falsos positivos |
 | **Métrica de ingresos** | NIBI acumulado en tesorería vía `x/devgas` por mes | Baseline post-Mainnet (Tramo 3) |
 | **Métrica de adopción** | Entidades institucionales activas | 3 (Tramo 4) |

@@ -22,13 +22,17 @@ Cliente (React + noir_js/bb.js en Web Worker)
 
 ## Estado (2026-07)
 
+**🟢 Vivo en Nibiru testnet-2 (chain id 6911)** — flujo institucional completo
+demostrado on-chain: depósito con prueba ZK verificada ([tx, 2.53M gas](https://testnet.nibiscan.io/tx/0xd06b503d9ea85bd0c8479173beea35278d7d3238ff45324a512a844810507b84)),
+replay revertido y retiro. Direcciones y evidencia: [docs/deployment-testnet.md](docs/deployment-testnet.md).
+
 | Superficie | Verificación | Resultado |
 |---|---|---|
 | Circuito `kyc_membership.nr` | `nargo test` + roundtrip JS prove/verify | ✅ 4 + 7 tests |
 | Árbol Poseidon2 compartido | vitest | ✅ 12 tests |
 | Contratos EVM | Foundry unit+fuzz+invariantes · Slither | ✅ 58 tests · 0 hallazgos |
 | Registry CosmWasm | cw-multi-test + clippy `-D warnings` | ✅ 15 tests |
-| E2E (anvil) | prueba real → depósito → anti-replay → retiro | ✅ 3.58M gas E2E |
+| **E2E en testnet real** | prueba ZK → depósito → anti-replay → retiro | ✅ **2.53M gas on-chain** |
 | dApp | tsc + build de producción | ✅ |
 
 ## Quickstart

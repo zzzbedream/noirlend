@@ -81,8 +81,13 @@ const chain = defineChain({
 });
 const account = privateKeyToAccount(privateKey);
 console.log(`Red: ${chainId} vía ${rpcUrl}\nCuenta: ${account.address}`);
-const publicClient = createPublicClient({ chain, transport: http() });
-const walletClient = createWalletClient({ chain, transport: http(), account });
+// Timeout amplio: el nodo público tarda en simular la verificación ZK (~2.6M gas).
+const transport = http(rpcUrl, { timeout: 180_000 });
+const publicClient = createPublicClient({ chain, transport });
+const walletClient = createWalletClient({ chain, transport, account });
+
+/** Gas explícito para las txs con verificación ZK — evita el estimateGas lento. */
+const ZK_TX_GAS = 6_000_000n;
 
 const AMOUNT = 250_000_000_000n; // 250,000 USDC — ticket institucional de prueba
 
@@ -136,6 +141,7 @@ const depositHash = await walletClient.writeContract({
   abi: gatewayAbi,
   functionName: 'depositWithProof',
   args: [proofHex as Hex, roster.root, nullifier, BigInt(roster.epoch), deployment.usdc, AMOUNT],
+  gas: ZK_TX_GAS,
 });
 const depositReceipt = await publicClient.waitForTransactionReceipt({ hash: depositHash });
 check(depositReceipt.status === 'success', `depósito on-chain (tx ${depositHash.slice(0, 14)}…)`);
@@ -158,21 +164,25 @@ check(
   'nullifier consumido en el registro',
 );
 
-// ── 3. Replay rechazado ─────────────────────────────────────────────
+// ── 3. Replay rechazado (tx real → revert on-chain como evidencia) ──
 console.log('· intentando replay de la misma prueba…');
 let replayRejected = false;
+let replayHash: Hex | undefined;
 try {
-  await publicClient.simulateContract({
+  replayHash = await walletClient.writeContract({
     address: deployment.gateway,
     abi: gatewayAbi,
     functionName: 'depositWithProof',
     args: [proofHex as Hex, roster.root, nullifier, BigInt(roster.epoch), deployment.usdc, AMOUNT],
-    account: account.address,
+    gas: ZK_TX_GAS,
   });
+  const replayReceipt = await publicClient.waitForTransactionReceipt({ hash: replayHash });
+  replayRejected = replayReceipt.status === 'reverted';
 } catch {
+  // Algunos nodos rechazan la tx que revierte ya en el envío — también cuenta.
   replayRejected = true;
 }
-check(replayRejected, 'replay del nullifier rechazado');
+check(replayRejected, `replay del nullifier rechazado${replayHash ? ` (tx ${replayHash.slice(0, 14)}…)` : ''}`);
 
 // ── 4. Retiro ───────────────────────────────────────────────────────
 console.log('· retirando la posición completa…');
@@ -199,3 +209,9 @@ check(balanceAfter - balanceBefore === AMOUNT, 'capital devuelto a la dirección
 
 await session.destroy();
 console.log('\n★ E2E COMPLETO: prueba → verificación → capital → anti-replay → retiro ★');
+console.log('\n── Evidencia (tx hashes) ──');
+console.log(`chainId       ${chainId}`);
+console.log(`depósito      ${depositHash}`);
+if (replayHash) console.log(`replay(revert) ${replayHash}`);
+console.log(`retiro        ${withdrawHash}`);
+console.log(`gateway       ${deployment.gateway}`);
