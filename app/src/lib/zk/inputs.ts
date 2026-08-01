@@ -44,12 +44,12 @@ export async function buildWitness(
   const secret = BigInt(secretHex);
   const memberIndex = await findMembership(secretHex, roster);
   if (memberIndex < 0) {
-    throw new Error('La credencial no pertenece a la lista blanca del emisor.');
+    throw new Error('The credential is not in the issuer whitelist.');
   }
 
   const tree = new PoseidonMerkleTree(roster.leaves.map((l) => BigInt(l)));
   if (toHex32(tree.root).toLowerCase() !== roster.root.toLowerCase()) {
-    throw new Error('El roster del emisor es inconsistente (raíz no coincide).');
+    throw new Error('The issuer roster is inconsistent (root mismatch).');
   }
 
   const proof = tree.proof(memberIndex);

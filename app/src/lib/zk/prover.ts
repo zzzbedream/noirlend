@@ -31,7 +31,7 @@ export class ZkProver {
       else entry.reject(new Error(data.error ?? 'error desconocido de proving'));
     };
     this.worker.onerror = (event) => {
-      const error = new Error(event.message || 'el worker de proving falló');
+      const error = new Error(event.message || 'the proving worker failed');
       for (const entry of this.pending.values()) entry.reject(error);
       this.pending.clear();
     };

@@ -12,7 +12,7 @@ import {
 } from '../lib/protocol.ts';
 import { fmtAmount, fmtMs, shortHex } from '../lib/format.ts';
 
-type Stage = 'credencial' | 'monto' | 'prueba' | 'exito';
+type Stage = 'credential' | 'amount' | 'proof' | 'done';
 
 interface Props {
   deployment: Deployment;
@@ -28,10 +28,11 @@ interface Props {
 }
 
 export function DepositFlow(props: Props) {
-  const [stage, setStage] = useState<Stage>('credencial');
+  const [stage, setStage] = useState<Stage>('credential');
   const [secret, setSecret] = useState('');
   const [amountStr, setAmountStr] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
+  const [proving, setProving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [proof, setProof] = useState<ProofResult | null>(null);
   const [witnessMeta, setWitnessMeta] = useState<{ nullifier: Hex; root: Hex } | null>(null);
@@ -41,7 +42,7 @@ export function DepositFlow(props: Props) {
   const connected = Boolean(props.address && props.publicClient && props.walletClient);
 
   const stepState = (self: Stage): string => {
-    const order: Stage[] = ['credencial', 'monto', 'prueba', 'exito'];
+    const order: Stage[] = ['credential', 'amount', 'proof', 'done'];
     const current = order.indexOf(stage);
     const mine = order.indexOf(self);
     if (mine < current) return 'step-chip done';
@@ -52,17 +53,17 @@ export function DepositFlow(props: Props) {
   async function validateCredential() {
     setError(null);
     if (!/^0x[0-9a-fA-F]{1,64}$/.test(secret.trim())) {
-      setError('La credencial debe ser un valor hex (0x…). Nunca la compartas.');
+      setError('The credential must be a hex value (0x…). Never share it.');
       return;
     }
-    setBusy('Verificando membresía contra el roster del emisor…');
+    setBusy('Checking membership against the issuer roster…');
     try {
       const index = await findMembership(secret.trim(), props.roster);
       if (index < 0) {
-        setError('Esta credencial no está en la lista blanca del emisor KYC.');
+        setError('This credential is not in the KYC issuer whitelist.');
         return;
       }
-      setStage('monto');
+      setStage('amount');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -73,28 +74,28 @@ export function DepositFlow(props: Props) {
   async function proveAndPrepare() {
     setError(null);
     if (!connected) {
-      setError('Conecta la wallet institucional para continuar.');
+      setError('Connect your institutional wallet to continue.');
       return;
     }
     let amount: bigint;
     try {
       amount = parseUnits(amountStr.replace(',', '.'), props.deployment.usdcDecimals);
     } catch {
-      setError('Monto inválido.');
+      setError('Invalid amount.');
       return;
     }
     if (amount <= 0n) {
-      setError('El monto debe ser mayor que cero.');
+      setError('The amount must be greater than zero.');
       return;
     }
     if (amount > props.usdcBalance) {
-      setError('Saldo USDC insuficiente para ese monto.');
+      setError('Insufficient USDC balance for that amount.');
       return;
     }
 
     try {
-      // 1. Binding on-chain: liga la prueba a (sender, asset, amount, chain, gateway).
-      setBusy('Calculando el binding de la operación…');
+      // 1. On-chain binding: ties the proof to (sender, asset, amount, chain, gateway).
+      setBusy('Computing the operation binding…');
       const binding = await readActionBinding(
         props.publicClient!,
         props.deployment,
@@ -102,33 +103,36 @@ export function DepositFlow(props: Props) {
         amount,
       );
 
-      // 2. Witness + chequeo de doble uso antes de gastar tiempo de proving.
-      setBusy('Construyendo el witness de membresía…');
+      // 2. Witness + double-use check before spending proving time.
+      setBusy('Building the membership witness…');
       const witness = await buildWitness(secret.trim(), props.roster, binding);
       if (await isNullifierUsed(props.publicClient!, props.deployment, witness.nullifier)) {
         setError(
-          'Esta credencial ya operó en la época vigente. Espera el avance de época del emisor.',
+          'This credential already operated in the current epoch. Wait for the issuer to advance the epoch.',
         );
         return;
       }
 
-      // 3. Allowance del gateway.
+      // 3. Gateway allowance.
       if (props.allowance < amount) {
-        setBusy('Aprobando USDC para el gateway…');
+        setBusy('Approving USDC for the gateway…');
         await approveGateway(props.publicClient!, props.walletClient!, props.deployment, amount);
       }
 
-      // 4. Prueba UltraHonk en el Web Worker — el secreto nunca sale del navegador.
-      setBusy('Generando la prueba de conocimiento cero…');
+      // 4. UltraHonk proof in the Web Worker — the secret never leaves the browser.
+      setBusy('Generating the zero-knowledge proof…');
+      setProving(true);
       const result = await props.prover.prove(witness.inputs);
+      setProving(false);
 
       setProof(result);
       setWitnessMeta({ nullifier: witness.nullifier, root: witness.root });
       setPendingAmount(amount);
-      setStage('prueba');
+      setStage('proof');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
+      setProving(false);
       setBusy(null);
     }
   }
@@ -136,7 +140,7 @@ export function DepositFlow(props: Props) {
   async function sendDeposit() {
     if (!proof || !witnessMeta) return;
     setError(null);
-    setBusy('Enviando el depósito con la prueba adjunta…');
+    setBusy('Submitting the deposit with the attached proof…');
     try {
       const hash = await depositWithProof(
         props.publicClient!,
@@ -151,13 +155,13 @@ export function DepositFlow(props: Props) {
         },
       );
       setTxHash(hash);
-      setStage('exito');
+      setStage('done');
       props.onSettled();
     } catch (e) {
       const message = e instanceof Error ? e.message : String(e);
       setError(
         message.includes('NullifierAlreadyUsed')
-          ? 'El nullifier ya fue consumido — la credencial ya operó esta época.'
+          ? 'The nullifier was already consumed — this credential already operated this epoch.'
           : message,
       );
     } finally {
@@ -166,7 +170,7 @@ export function DepositFlow(props: Props) {
   }
 
   function reset() {
-    setStage('credencial');
+    setStage('credential');
     setSecret('');
     setAmountStr('');
     setProof(null);
@@ -177,23 +181,23 @@ export function DepositFlow(props: Props) {
   }
 
   return (
-    <section className="card" aria-labelledby="flujo-title">
+    <section className="card" aria-labelledby="flow-title">
       <div className="card-title">
-        <h2 id="flujo-title">Depósito con privacidad</h2>
-        <span className="hint">prueba → verificación → capital</span>
+        <h2 id="flow-title">Private deposit</h2>
+        <span className="hint">prove → verify → capital</span>
       </div>
 
       <div className="steps" role="list">
-        <span role="listitem" className={stepState('credencial')}>1 · Credencial</span>
-        <span role="listitem" className={stepState('monto')}>2 · Monto</span>
-        <span role="listitem" className={stepState('prueba')}>3 · Prueba ZK</span>
-        <span role="listitem" className={stepState('exito')}>4 · Enrutado</span>
+        <span role="listitem" className={stepState('credential')}>1 · Credential</span>
+        <span role="listitem" className={stepState('amount')}>2 · Amount</span>
+        <span role="listitem" className={stepState('proof')}>3 · ZK proof</span>
+        <span role="listitem" className={stepState('done')}>4 · Routed</span>
       </div>
 
-      {stage === 'credencial' && (
+      {stage === 'credential' && (
         <>
           <div className="field">
-            <label htmlFor="secret">Credencial del emisor (secret_id)</label>
+            <label htmlFor="secret">Issuer credential (secret_id)</label>
             <input
               id="secret"
               type="password"
@@ -204,7 +208,7 @@ export function DepositFlow(props: Props) {
               spellCheck={false}
             />
             <div className="aux">
-              <span>Se usa solo dentro de tu navegador para el proving — jamás se transmite.</span>
+              <span>Used only inside your browser for proving — it is never transmitted.</span>
             </div>
           </div>
           <button
@@ -213,16 +217,16 @@ export function DepositFlow(props: Props) {
             disabled={busy !== null || secret.length === 0}
           >
             {busy ? <span className="spinner" aria-hidden /> : null}
-            {busy ?? 'Verificar membresía'}
+            {busy ?? 'Verify membership'}
           </button>
         </>
       )}
 
-      {stage === 'monto' && (
+      {stage === 'amount' && (
         <>
-          <div className="notice ok">Credencial verificada contra la raíz del emisor.</div>
+          <div className="notice ok">Credential verified against the issuer root.</div>
           <div className="field">
-            <label htmlFor="amount">Monto a depositar (USDC)</label>
+            <label htmlFor="amount">Amount to deposit (USDC)</label>
             <input
               id="amount"
               inputMode="decimal"
@@ -232,7 +236,7 @@ export function DepositFlow(props: Props) {
             />
             <div className="aux">
               <span>
-                Disponible: {fmtAmount(props.usdcBalance, props.deployment.usdcDecimals)} USDC
+                Available: {fmtAmount(props.usdcBalance, props.deployment.usdcDecimals)} USDC
               </span>
               <button
                 type="button"
@@ -242,7 +246,7 @@ export function DepositFlow(props: Props) {
                   )
                 }
               >
-                MÁX
+                MAX
               </button>
             </div>
           </div>
@@ -252,9 +256,9 @@ export function DepositFlow(props: Props) {
             disabled={busy !== null || !connected}
           >
             {busy ? <span className="spinner" aria-hidden /> : null}
-            {busy ?? 'Generar prueba ZK'}
+            {busy ?? 'Generate ZK proof'}
           </button>
-          {busy?.includes('prueba') && (
+          {proving && (
             <div className="progress-track" aria-hidden>
               <div className="progress-fill" />
             </div>
@@ -262,15 +266,15 @@ export function DepositFlow(props: Props) {
         </>
       )}
 
-      {stage === 'prueba' && proof && witnessMeta && (
+      {stage === 'proof' && proof && witnessMeta && (
         <>
           <div className="notice gold">
-            Prueba UltraHonk generada en {fmtMs(proof.elapsedMs)} ({proof.threads}{' '}
-            {proof.threads === 1 ? 'hilo' : 'hilos'}) · {(proof.proofHex.length - 2) / 2} bytes.
+            UltraHonk proof generated in {fmtMs(proof.elapsedMs)} ({proof.threads}{' '}
+            {proof.threads === 1 ? 'thread' : 'threads'}) · {(proof.proofHex.length - 2) / 2} bytes.
           </div>
           <div className="kv">
             <div className="kv-row">
-              <span className="kv-key">Monto ligado</span>
+              <span className="kv-key">Bound amount</span>
               <span className="kv-val">
                 {fmtAmount(pendingAmount, props.deployment.usdcDecimals)} USDC
               </span>
@@ -280,25 +284,25 @@ export function DepositFlow(props: Props) {
               <span className="kv-val">{shortHex(witnessMeta.nullifier, 8)}</span>
             </div>
             <div className="kv-row">
-              <span className="kv-key">Raíz del emisor</span>
+              <span className="kv-key">Issuer root</span>
               <span className="kv-val">{shortHex(witnessMeta.root, 8)}</span>
             </div>
           </div>
           <button className="btn btn-primary" onClick={sendDeposit} disabled={busy !== null}>
             {busy ? <span className="spinner" aria-hidden /> : null}
-            {busy ?? 'Depositar con prueba'}
+            {busy ?? 'Deposit with proof'}
           </button>
         </>
       )}
 
-      {stage === 'exito' && txHash && (
+      {stage === 'done' && txHash && (
         <>
           <div className="notice ok">
-            Capital verificado y enrutado al money market. Tu identidad nunca tocó la cadena.
+            Capital verified and routed to the money market. Your identity never touched the chain.
           </div>
           <div className="kv">
             <div className="kv-row">
-              <span className="kv-key">Transacción</span>
+              <span className="kv-key">Transaction</span>
               <span className="kv-val">
                 {props.explorerTxUrl ? (
                   <a href={props.explorerTxUrl(txHash)} target="_blank" rel="noreferrer">
@@ -311,7 +315,7 @@ export function DepositFlow(props: Props) {
             </div>
           </div>
           <button className="btn btn-ghost" onClick={reset}>
-            Nueva operación
+            New operation
           </button>
         </>
       )}

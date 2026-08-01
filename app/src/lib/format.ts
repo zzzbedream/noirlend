@@ -3,7 +3,7 @@ import { formatUnits } from 'viem';
 /** Formatea unidades con separador de miles y decimales acotados. */
 export function fmtAmount(value: bigint, decimals: number, maxFraction = 2): string {
   const raw = Number(formatUnits(value, decimals));
-  return raw.toLocaleString('es', {
+  return raw.toLocaleString('en-US', {
     minimumFractionDigits: 0,
     maximumFractionDigits: maxFraction,
   });

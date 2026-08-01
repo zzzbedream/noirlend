@@ -138,7 +138,7 @@ export async function depositWithProof(
   });
   const receipt = await publicClient.waitForTransactionReceipt({ hash });
   if (receipt.status !== 'success') {
-    throw new Error('La transacción de depósito revirtió.');
+    throw new Error('The deposit transaction reverted.');
   }
   return hash;
 }
@@ -159,7 +159,7 @@ export async function withdrawShares(
   });
   const receipt = await publicClient.waitForTransactionReceipt({ hash });
   if (receipt.status !== 'success') {
-    throw new Error('La transacción de retiro revirtió.');
+    throw new Error('The withdrawal transaction reverted.');
   }
   return hash;
 }

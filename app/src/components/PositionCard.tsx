@@ -35,7 +35,7 @@ export function PositionCard(props: Props) {
         props.deployment,
         position.shares,
       );
-      setDone('Retiro completado hacia tu dirección verificada.');
+      setDone('Withdrawal completed to your verified address.');
       props.onSettled();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -45,31 +45,31 @@ export function PositionCard(props: Props) {
   }
 
   return (
-    <section className="card" aria-labelledby="posicion-title">
+    <section className="card" aria-labelledby="position-title">
       <div className="card-title">
-        <h2 id="posicion-title">Posición institucional</h2>
+        <h2 id="position-title">Institutional position</h2>
         <span className="hint">supply · LayerBank</span>
       </div>
 
       {!props.address && (
-        <p className="notice">Conecta la wallet para ver tu posición.</p>
+        <p className="notice">Connect your wallet to see your position.</p>
       )}
 
       {props.address && position && (
         <div className="kv">
           <div className="kv-row">
-            <span className="kv-key">Valor actual</span>
+            <span className="kv-key">Current value</span>
             <span className="kv-val big">
               {fmtAmount(position.value, decimals)}{' '}
               <span style={{ fontSize: 'var(--text-sm)', color: 'var(--ivory-dim)' }}>USDC</span>
             </span>
           </div>
           <div className="kv-row">
-            <span className="kv-key">Principal depositado</span>
+            <span className="kv-key">Principal deposited</span>
             <span className="kv-val">{fmtAmount(position.principal, decimals)} USDC</span>
           </div>
           <div className="kv-row">
-            <span className="kv-key">Rendimiento</span>
+            <span className="kv-key">Yield</span>
             <span className="kv-val" style={{ color: 'var(--jade)' }}>
               +{fmtAmount(
                 position.value > position.principal ? position.value - position.principal : 0n,
@@ -80,10 +80,10 @@ export function PositionCard(props: Props) {
           </div>
           <div className="kv-row">
             <span className="kv-key">Health factor</span>
-            <span className="kv-val">∞ · sin deuda</span>
+            <span className="kv-val">∞ · no debt</span>
           </div>
           <div className="kv-row">
-            <span className="kv-key">TVL del gateway</span>
+            <span className="kv-key">Gateway TVL</span>
             <span className="kv-val">{fmtAmount(position.totalPrincipal, decimals)} USDC</span>
           </div>
         </div>
@@ -92,7 +92,7 @@ export function PositionCard(props: Props) {
       {hasPosition && (
         <button className="btn btn-ghost" onClick={withdrawAll} disabled={busy}>
           {busy ? <span className="spinner" aria-hidden /> : null}
-          {busy ? 'Retirando…' : 'Retirar todo'}
+          {busy ? 'Withdrawing…' : 'Withdraw all'}
         </button>
       )}
 

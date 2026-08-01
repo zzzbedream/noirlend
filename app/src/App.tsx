@@ -92,39 +92,39 @@ export default function App() {
           )}
           {wallet.wrongNetwork ? (
             <button className="btn btn-ghost" onClick={wallet.switchToTarget}>
-              Cambiar de red
+              Switch network
             </button>
           ) : wallet.address ? (
             <span className="tag ok mono">{shortHex(wallet.address, 4)}</span>
           ) : (
             <button className="btn btn-primary" onClick={wallet.connect}>
-              Conectar wallet
+              Connect wallet
             </button>
           )}
         </div>
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
-        <span className="eyebrow">Middleware de liquidez institucional · Nibiru</span>
+        <span className="eyebrow">Institutional liquidity gateway · Nibiru</span>
         <h1 id="hero-title">
-          Capital institucional. Cumplimiento probado. <em>Identidad reservada.</em>
+          Institutional capital. Compliance proven. <em>Identity reserved.</em>
         </h1>
         <p className="hero-sub">
-          NoirLend verifica on-chain que tu institución está en la lista blanca de un
-          emisor KYC — mediante una prueba de conocimiento cero generada en tu propio
-          navegador — y enruta el capital a los mercados de préstamo de Nibiru sin
-          exponer identidad, posiciones ni historial.
+          NoirLend verifies on-chain that your institution is in a KYC issuer's
+          whitelist — with a zero-knowledge proof generated in your own browser —
+          and routes capital into Nibiru's lending markets without exposing
+          identity, positions, or history.
         </p>
         <div className="stat-row">
           <div className="stat">
-            <div className="stat-label">Gas por verificación</div>
+            <div className="stat-label">Gas per verification</div>
             <div className="stat-value">
               {VERIFY_GAS_KPI}
               <span className="unit">UltraHonk on-chain</span>
             </div>
           </div>
           <div className="stat">
-            <div className="stat-label">TVL enrutado</div>
+            <div className="stat-label">Routed TVL</div>
             <div className="stat-value">
               {position && deployment
                 ? fmtAmount(position.totalPrincipal, deployment.usdcDecimals)
@@ -133,10 +133,10 @@ export default function App() {
             </div>
           </div>
           <div className="stat">
-            <div className="stat-label">Privacidad</div>
+            <div className="stat-label">Privacy</div>
             <div className="stat-value">
               100%
-              <span className="unit">proving client-side</span>
+              <span className="unit">client-side proving</span>
             </div>
           </div>
         </div>
@@ -177,8 +177,8 @@ export default function App() {
       )}
 
       <footer className="site-footer">
-        <span>NoirLend · circuito Noir + verificador UltraHonk + MultiVM Nibiru</span>
-        <span>El secreto de tu credencial jamás abandona este navegador.</span>
+        <span>NoirLend · Noir circuit + UltraHonk verifier + Nibiru MultiVM</span>
+        <span>Your credential's secret never leaves this browser.</span>
       </footer>
     </div>
   );

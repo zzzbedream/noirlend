@@ -127,7 +127,7 @@ export async function loadDeployment(): Promise<Deployment> {
   });
   if (!response.ok) {
     throw new Error(
-      'No hay deployment.json — corre `pnpm deploy:local` (anvil) o el deploy de testnet.',
+      'No deployment.json — run `pnpm deploy:local` (anvil) or the testnet deploy.',
     );
   }
   return (await response.json()) as Deployment;
@@ -138,7 +138,7 @@ export async function loadRoster(): Promise<import('./zk/inputs.ts').IssuerRoste
     cache: 'no-store',
   });
   if (!response.ok) {
-    throw new Error('No hay roster.json del emisor — corre el script de deploy.');
+    throw new Error('No issuer roster.json — run the deploy script.');
   }
   return (await response.json()) as import('./zk/inputs.ts').IssuerRoster;
 }

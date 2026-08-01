@@ -52,7 +52,7 @@ export function useWallet(targetChain: Chain | undefined, rpcUrl?: string) {
   const connect = useCallback(async () => {
     setError(undefined);
     if (!window.ethereum) {
-      setError('No se detectó una wallet EVM (MetaMask u otra).');
+      setError('No EVM wallet detected (MetaMask or similar).');
       return;
     }
     try {
@@ -62,7 +62,7 @@ export function useWallet(targetChain: Chain | undefined, rpcUrl?: string) {
       setAddress(accounts[0] as Address);
       await refreshChainId();
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Conexión rechazada.');
+      setError(e instanceof Error ? e.message : 'Connection rejected.');
     }
   }, [refreshChainId]);
 
