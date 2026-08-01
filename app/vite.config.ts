@@ -2,6 +2,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+  // En Vercel se sirve bajo /app (NL_BASE=/app/); en local queda en la raíz.
+  base: process.env['NL_BASE'] ?? '/',
   plugins: [react()],
   server: {
     // COOP/COEP habilitan SharedArrayBuffer ⇒ proving multihilo en el worker.

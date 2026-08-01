@@ -25,19 +25,27 @@ contracts-evm/broadcast/*/31337/
 target/
 contracts-wasm/artifacts/
 
-# Noir build artifacts (se regeneran con build:circuit)
-circuits/kyc_membership/target/
+# Noir build artifacts (se regeneran con build:circuit).
+# El artefacto compilado SÍ se commitea: lo necesita la build de la dApp en
+# Vercel (no hay nargo en el build de Vercel) y es output determinista del circuito.
+circuits/kyc_membership/target/*
+!circuits/kyc_membership/target/kyc_membership.json
 
 # Fixtures generados (se regeneran con gen:fixtures)
 contracts-evm/test/fixtures/*.json
 
-# Despliegues efímeros y artefactos de la app
+# Despliegues efímeros
 contracts-evm/deployments/local.json
-app/public/deployment.json
-app/public/roster.json
+# app/public/deployment.json y roster.json SÍ se commitean: son datos públicos
+# (direcciones de testnet, hojas de Merkle = H(secret), sin secretos) que la
+# dApp desplegada necesita servir.
 
 # IDE / OS
 .vscode/
 .idea/
 Thumbs.db
 .DS_Store
+
+.vercel
+# Salida ensamblada de la build de Vercel (landing + dApp)
+.vercel-out/

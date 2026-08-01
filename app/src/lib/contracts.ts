@@ -121,7 +121,10 @@ export interface Deployment {
 }
 
 export async function loadDeployment(): Promise<Deployment> {
-  const response = await fetch('/deployment.json', { cache: 'no-store' });
+  // BASE_URL respeta el subpath de despliegue (/ en local, /app/ en Vercel).
+  const response = await fetch(`${import.meta.env.BASE_URL}deployment.json`, {
+    cache: 'no-store',
+  });
   if (!response.ok) {
     throw new Error(
       'No hay deployment.json — corre `pnpm deploy:local` (anvil) o el deploy de testnet.',
@@ -131,7 +134,9 @@ export async function loadDeployment(): Promise<Deployment> {
 }
 
 export async function loadRoster(): Promise<import('./zk/inputs.ts').IssuerRoster> {
-  const response = await fetch('/roster.json', { cache: 'no-store' });
+  const response = await fetch(`${import.meta.env.BASE_URL}roster.json`, {
+    cache: 'no-store',
+  });
   if (!response.ok) {
     throw new Error('No hay roster.json del emisor — corre el script de deploy.');
   }

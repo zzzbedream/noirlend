@@ -1,9 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": null,
-  "installCommand": null,
-  "outputDirectory": "landing",
+  "installCommand": "pnpm install --no-frozen-lockfile",
+  "buildCommand": "NL_BASE=/app/ pnpm --filter @noirlend/app build && rm -rf .vercel-out && mkdir -p .vercel-out/app && cp -r landing/* .vercel-out/ && cp -r app/dist/* .vercel-out/app/",
+  "outputDirectory": ".vercel-out",
   "framework": null,
-  "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/app/(.*)",
+      "headers": [
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Cross-Origin-Embedder-Policy", "value": "require-corp" }
+      ]
+    }
+  ]
 }
