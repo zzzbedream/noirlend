@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NoirLend · Liquidez institucional con privacidad ZK sobre Nibiru</title>
+    <meta
+      name="description"
+      content="NoirLend permite a fondos, mesas OTC y tesorerías de DAOs usar la liquidez de Nibiru probando su cumplimiento KYC con una prueba de conocimiento cero — sin revelar identidad, posiciones ni historial."
+    />
+    <style>
+      /* ─────────────────────────────────────────────────────────────
+         NoirLend — landing «noir / divulgación selectiva»
+         Ink-dark editorial finance. Un solo acento champán = verdad.
+         ───────────────────────────────────────────────────────────── */
+
+      :root {
+        color-scheme: dark;
+
+        /* Grounds — tinta fría, sesgo azul (neutro elegido) */
+        --ink: #060608;
+        --ink-2: #0a0a10;
+        --ink-raise: #101018;
+        --ink-raise-2: #16161f;
+
+        /* Tinta / texto — ivory cálido (papel) */
+        --ivory: #ece7db;
+        --ivory-dim: #a8a192;
+        --ivory-faint: #6c6659;
+
+        /* Acento — champán/oro viejo. Reservado a verdad, verificación, acción. */
+        --champagne: #d8bd7e;
+        --champagne-bright: #f1e1b2;
+        --champagne-deep: #9a8350;
+        --champagne-glow: rgba(216, 189, 126, 0.16);
+
+        /* Semánticos (no son el acento) */
+        --jade: #6cc39c;
+        --garnet: #d88a80;
+
+        /* Estructura */
+        --line: rgba(236, 231, 219, 0.09);
+        --line-strong: rgba(236, 231, 219, 0.17);
+        --line-gold: rgba(216, 189, 126, 0.38);
+
+        /* Redacción — bloque que oculta */
+        --redact: repeating-linear-gradient(
+          100deg,
+          #1c1c26 0 10px,
+          #23232f 10px 20px
+        );
+
+        --font-display: Georgia, "Times New Roman", "Noto Serif", serif;
+        --font-body: -apple-system, "Segoe UI", system-ui, "Helvetica Neue", sans-serif;
+        --font-mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+        --shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.04),
+          0 30px 70px -34px rgba(0, 0, 0, 0.9);
+        --shadow-lift: 0 12px 40px -16px rgba(0, 0, 0, 0.7);
+
+        --maxw: 1160px;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Variante luxury-papel (light) — no es una inversión ingenua */
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --ink: #f3efe6;
+        --ink-2: #efe9dd;
+        --ink-raise: #fbf8f1;
+        --ink-raise-2: #ffffff;
+        --ivory: #1b1a16;
+        --ivory-dim: #57534a;
+        --ivory-faint: #8a8478;
+        --champagne: #9a7c37;
+        --champagne-bright: #7d6329;
+        --champagne-deep: #b9a06a;
+        --champagne-glow: rgba(154, 124, 55, 0.12);
+        --jade: #2f855a;
+        --garnet: #b4514a;
+        --line: rgba(27, 26, 22, 0.1);
+        --line-strong: rgba(27, 26, 22, 0.18);
+        --line-gold: rgba(154, 124, 55, 0.4);
+        --redact: repeating-linear-gradient(
+          100deg,
+          #d9d2c2 0 10px,
+          #cfc7b4 10px 20px
+        );
+        --shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.6),
+          0 30px 70px -40px rgba(60, 50, 20, 0.35);
+        --shadow-lift: 0 14px 40px -20px rgba(60, 50, 20, 0.28);
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root:not([data-theme="dark"]) {
+          color-scheme: light;
+          --ink: #f3efe6;
+          --ink-2: #efe9dd;
+          --ink-raise: #fbf8f1;
+          --ink-raise-2: #ffffff;
+          --ivory: #1b1a16;
+          --ivory-dim: #57534a;
+          --ivory-faint: #8a8478;
+          --champagne: #9a7c37;
+          --champagne-bright: #7d6329;
+          --champagne-deep: #b9a06a;
+          --champagne-glow: rgba(154, 124, 55, 0.12);
+          --jade: #2f855a;
+          --garnet: #b4514a;
+          --line: rgba(27, 26, 22, 0.1);
+          --line-strong: rgba(27, 26, 22, 0.18);
+          --line-gold: rgba(154, 124, 55, 0.4);
+          --redact: repeating-linear-gradient(
+            100deg,
+            #d9d2c2 0 10px,
+            #cfc7b4 10px 20px
+          );
+          --shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.6),
+            0 30px 70px -40px rgba(60, 50, 20, 0.35);
+          --shadow-lift: 0 14px 40px -20px rgba(60, 50, 20, 0.28);
+        }
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1200px 620px at 78% -8%, var(--champagne-glow), transparent 60%),
+          radial-gradient(900px 700px at -8% 108%, rgba(90, 84, 130, 0.08), transparent 55%),
+          var(--ink);
+        color: var(--ivory);
+        font-family: var(--font-body);
+        font-size: clamp(1rem, 0.95rem + 0.2vw, 1.075rem);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* Grano cinematográfico sutil (SVG inline, sin request externo) */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      ::selection { background: var(--champagne-deep); color: var(--ink); }
+
+      h1, h2, h3 {
+        font-family: var(--font-display);
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+        margin: 0;
+      }
+
+      a { color: var(--champagne); text-decoration: none; transition: color 0.18s var(--ease); }
+      a:hover { color: var(--champagne-bright); }
+
+      :focus-visible {
+        outline: 2px solid var(--champagne);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+      }
+
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--champagne);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7em;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 1.6rem;
+        height: 1px;
+        background: var(--line-gold);
+      }
+
+      .mono { font-family: var(--font-mono); }
+
+      /* ── Nav ─────────────────────────────────────────────────────── */
+      header.nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(14px);
+        background: color-mix(in oklab, var(--ink) 72%, transparent);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 1.05rem 0;
+      }
+      .wordmark {
+        font-family: var(--font-display);
+        font-size: 1.32rem;
+        letter-spacing: 0.01em;
+        color: var(--ivory);
+      }
+      .wordmark b { font-weight: 500; }
+      .wordmark .l { color: var(--champagne); font-style: italic; }
+      .nav-links { display: flex; align-items: center; gap: 1.9rem; }
+      .nav-links a.navlink {
+        color: var(--ivory-dim);
+        font-size: 0.9rem;
+        letter-spacing: 0.01em;
+      }
+      .nav-links a.navlink:hover { color: var(--ivory); }
+      @media (max-width: 820px) { .nav-links .navlink { display: none; } }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55em;
+        font-size: 0.9rem;
+        letter-spacing: 0.02em;
+        padding: 0.7em 1.35em;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 0.2s var(--ease);
+        white-space: nowrap;
+        font-family: var(--font-body);
+      }
+      .btn-primary {
+        background: linear-gradient(180deg, var(--champagne-bright), var(--champagne) 58%, var(--champagne-deep));
+        color: #17130a;
+        font-weight: 600;
+        box-shadow: var(--shadow-lift), 0 0 26px -8px var(--champagne-glow);
+      }
+      .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+      .btn-ghost { border-color: var(--line-strong); color: var(--ivory); }
+      .btn-ghost:hover { border-color: var(--line-gold); color: var(--champagne-bright); background: var(--champagne-glow); }
+
+      .icon-btn {
+        background: none;
+        border: 1px solid var(--line-strong);
+        color: var(--ivory-dim);
+        width: 2.3rem; height: 2.3rem;
+        border-radius: 9px;
+        cursor: pointer;
+        display: grid; place-items: center;
+        transition: all 0.2s var(--ease);
+      }
+      .icon-btn:hover { border-color: var(--line-gold); color: var(--champagne); }
+
+      /* ── Hero ────────────────────────────────────────────────────── */
+      .hero { padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(2.5rem, 5vw, 4rem); }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: clamp(2rem, 5vw, 4.5rem);
+        align-items: center;
+      }
+      @media (max-width: 940px) { .hero-grid { grid-template-columns: 1fr; } }
+
+      .status-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6em;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        letter-spacing: 0.06em;
+        color: var(--jade);
+        border: 1px solid color-mix(in oklab, var(--jade) 42%, transparent);
+        background: color-mix(in oklab, var(--jade) 12%, transparent);
+        padding: 0.4em 0.9em;
+        border-radius: 999px;
+        margin-bottom: 1.6rem;
+      }
+      .status-chip .dot {
+        width: 7px; height: 7px; border-radius: 50%;
+        background: var(--jade);
+        box-shadow: 0 0 0 0 color-mix(in oklab, var(--jade) 70%, transparent);
+        animation: pulse 2.4s var(--ease) infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--jade) 55%, transparent); }
+        70% { box-shadow: 0 0 0 7px transparent; }
+        100% { box-shadow: 0 0 0 0 transparent; }
+      }
+
+      .hero h1 {
+        font-size: clamp(2.4rem, 1.2rem + 4.6vw, 4.4rem);
+        line-height: 1.04;
+        margin: 1.1rem 0 0;
+      }
+      .hero h1 em { font-style: italic; color: var(--champagne-bright); }
+      .hero-sub {
+        color: var(--ivory-dim);
+        font-size: clamp(1.02rem, 0.98rem + 0.3vw, 1.2rem);
+        max-width: 34ch;
+        margin: 1.5rem 0 0;
+      }
+      .hero-cta { display: flex; gap: 0.9rem; margin-top: 2.2rem; flex-wrap: wrap; }
+
+      /* Tarjeta libro-mayor: la tesis visual */
+      .ledger {
+        background: linear-gradient(180deg, var(--ink-raise), var(--ink-2));
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 1.55rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .ledger::after {
+        content: "";
+        position: absolute; inset: 0;
+        border-radius: 18px;
+        padding: 1px;
+        background: linear-gradient(160deg, var(--line-gold), transparent 40%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+      .ledger-head {
+        display: flex; justify-content: space-between; align-items: baseline;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 0.9rem; margin-bottom: 0.4rem;
+      }
+      .ledger-head .t { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ivory-faint); }
+      .ledger-head .n { font-family: var(--font-mono); font-size: 0.74rem; color: var(--champagne); }
+      .lrow {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 1rem; padding: 0.85rem 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .lrow:last-child { border-bottom: none; }
+      .lrow .k { font-size: 0.82rem; color: var(--ivory-dim); }
+      .lrow .v { font-family: var(--font-mono); font-size: 0.86rem; }
+      .redacted {
+        display: inline-block;
+        min-width: 8.5rem; height: 1.05rem;
+        border-radius: 3px;
+        background: var(--redact);
+        vertical-align: middle;
+        position: relative;
+      }
+      .redacted.sm { min-width: 5.5rem; }
+      .verified { color: var(--jade); display: inline-flex; align-items: center; gap: 0.4em; }
+      .verified svg { width: 0.95rem; height: 0.95rem; }
+      .ledger-foot {
+        margin-top: 0.9rem; padding-top: 0.95rem;
+        border-top: 1px solid var(--line);
+        display: flex; align-items: center; gap: 0.6em;
+        font-family: var(--font-mono); font-size: 0.72rem; color: var(--ivory-faint);
+      }
+      .ledger-foot .proof { color: var(--champagne); }
+
+      /* ── Barra de métricas ───────────────────────────────────────── */
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-top: clamp(2rem, 4vw, 3rem);
+      }
+      @media (max-width: 720px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+      .metric { background: var(--ink-2); padding: 1.35rem 1.4rem; }
+      .metric .val {
+        font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+        color: var(--ivory); font-variant-numeric: tabular-nums;
+      }
+      .metric .lab {
+        font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--ivory-faint); margin-top: 0.3rem;
+      }
+
+      /* ── Secciones ───────────────────────────────────────────────── */
+      section.band { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+      section.band.alt { background: var(--ink-2); border-block: 1px solid var(--line); }
+      .sec-head { max-width: 60ch; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+      .sec-head h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem); line-height: 1.1; margin-top: 0.9rem; }
+      .sec-head p { color: var(--ivory-dim); margin: 1rem 0 0; max-width: 54ch; }
+
+      .lede {
+        font-family: var(--font-display);
+        font-size: clamp(1.35rem, 1.05rem + 1.4vw, 2.1rem);
+        line-height: 1.35;
+        max-width: 24ch;
+      }
+      .lede em { font-style: italic; color: var(--champagne-bright); }
+      .lede + p { color: var(--ivory-dim); margin-top: 1.4rem; max-width: 52ch; }
+      .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+      @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+      /* Flujo de 3 pasos (secuencia real → numeración justificada) */
+      .steps { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+      .step { background: var(--ink-raise); padding: 1.6rem 1.7rem; display: grid; grid-template-columns: auto 1fr; gap: 1.3rem; align-items: start; }
+      .step .num { font-family: var(--font-mono); font-size: 0.82rem; color: var(--champagne); border: 1px solid var(--line-gold); border-radius: 8px; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; }
+      .step h3 { font-size: 1.15rem; }
+      .step p { color: var(--ivory-dim); margin: 0.45rem 0 0; font-size: 0.95rem; }
+      .step .tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ivory-faint); margin-top: 0.6rem; display: inline-block; }
+
+      /* Cards de diferenciadores */
+      .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+      @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+      .card {
+        background: linear-gradient(180deg, var(--ink-raise), var(--ink-2));
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 1.6rem;
+        transition: border-color 0.22s var(--ease), transform 0.22s var(--ease);
+      }
+      .card:hover { border-color: var(--line-gold); transform: translateY(-2px); }
+      .card .ic { font-family: var(--font-mono); color: var(--champagne); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
+      .card h3 { font-size: 1.22rem; margin: 0.9rem 0 0; }
+      .card p { color: var(--ivory-dim); margin: 0.6rem 0 0; font-size: 0.94rem; }
+
+      /* Casos de uso */
+      .uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+      @media (max-width: 760px) { .uses { grid-template-columns: 1fr; } }
+      .use { border: 1px solid var(--line); border-radius: 15px; padding: 1.5rem; background: var(--ink-raise); }
+      .use .role { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--ivory); }
+      .use p { color: var(--ivory-dim); font-size: 0.92rem; margin: 0.7rem 0 0; }
+
+      /* Evidencia on-chain */
+      .evidence { border: 1px solid var(--line-gold); border-radius: 18px; overflow: hidden; background: var(--ink-2); }
+      .ev-head { padding: 1.4rem 1.6rem; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+      .ev-head .chain { font-family: var(--font-mono); font-size: 0.78rem; color: var(--champagne); }
+      .ev-rows { display: grid; }
+      .ev-row { display: grid; grid-template-columns: 1.4fr auto auto; gap: 1rem; align-items: center; padding: 1.05rem 1.6rem; border-bottom: 1px dashed var(--line); }
+      .ev-row:last-child { border-bottom: none; }
+      @media (max-width: 680px) { .ev-row { grid-template-columns: 1fr; gap: 0.35rem; } }
+      .ev-row .what { color: var(--ivory); font-size: 0.95rem; }
+      .ev-row .gas { font-family: var(--font-mono); font-size: 0.84rem; color: var(--ivory-dim); font-variant-numeric: tabular-nums; }
+      .ev-row .st { font-family: var(--font-mono); font-size: 0.76rem; }
+      .st.ok { color: var(--jade); }
+      .st.rev { color: var(--garnet); }
+      .ev-foot { padding: 1.1rem 1.6rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--ivory-faint); }
+
+      .tests { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.4rem; }
+      .pill { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; color: var(--ivory-dim); border: 1px solid var(--line); border-radius: 999px; padding: 0.4em 0.9em; }
+      .pill b { color: var(--jade); font-weight: 500; }
+
+      /* Ecosistema */
+      .eco { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+      .eco .node { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ivory-dim); border: 1px solid var(--line); border-radius: 10px; padding: 0.7em 1.1em; display: inline-flex; align-items: center; gap: 0.55em; }
+      .eco .node b { color: var(--champagne); font-weight: 500; }
+
+      /* CTA final */
+      .cta-band { text-align: center; padding: clamp(4rem, 9vw, 7rem) 0; }
+      .cta-band h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.08; }
+      .cta-band h2 em { font-style: italic; color: var(--champagne-bright); }
+      .cta-band p { color: var(--ivory-dim); max-width: 46ch; margin: 1.2rem auto 0; }
+      .cta-band .hero-cta { justify-content: center; }
+
+      /* Footer */
+      footer.foot { border-top: 1px solid var(--line); padding: 2.6rem 0; }
+      .foot-inner { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+      .foot-inner .note { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ivory-faint); }
+      .foot-links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+      .foot-links a { color: var(--ivory-dim); font-size: 0.88rem; }
+      .foot-links a:hover { color: var(--champagne); }
+
+      /* Reveal on load / scroll */
+      .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+      .reveal.in { opacity: 1; transform: none; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+        .status-chip .dot { animation: none; }
+        .btn-primary:hover { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <span class="wordmark"><b>Noir</b><span class="l">Lend</span></span>
+        <nav class="nav-links" aria-label="Principal">
+          <a class="navlink" href="#como">Cómo funciona</a>
+          <a class="navlink" href="#porque">Diferencia</a>
+          <a class="navlink" href="#evidencia">En vivo</a>
+          <a class="navlink" href="https://github.com/zzzbedream/noirlend" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button class="icon-btn" id="theme" aria-label="Cambiar tema" title="Cambiar tema">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+          </button>
+          <a class="btn btn-primary" href="https://github.com/zzzbedream/noirlend#readme" target="_blank" rel="noopener noreferrer">Abrir la app</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="reveal in">
+            <span class="status-chip"><span class="dot"></span>Vivo en Nibiru testnet-2</span>
+            <p class="eyebrow">Gateway de liquidez institucional · Nibiru</p>
+            <h1>Cumplimiento probado.<br />Identidad <em>reservada.</em></h1>
+            <p class="hero-sub">
+              Los fondos entran a los mercados de préstamo de Nibiru demostrando
+              su KYC con una prueba de conocimiento cero — sin revelar quiénes
+              son, cuánto mueven, ni su historial.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="https://github.com/zzzbedream/noirlend#readme" target="_blank" rel="noopener noreferrer">Abrir la app →</a>
+              <a class="btn btn-ghost" href="#evidencia">Ver la prueba on-chain</a>
+            </div>
+          </div>
+
+          <!-- Tarjeta libro-mayor: la tesis visual (divulgación selectiva) -->
+          <div class="ledger reveal in" role="img" aria-label="Registro de un depósito: la identidad de la institución aparece redactada mientras el cumplimiento se verifica on-chain.">
+            <div class="ledger-head">
+              <span class="t">Depósito institucional</span>
+              <span class="n">bloque #8 644 621</span>
+            </div>
+            <div class="lrow">
+              <span class="k">Institución</span>
+              <span class="v"><span class="redacted" aria-hidden="true"></span></span>
+            </div>
+            <div class="lrow">
+              <span class="k">Historial</span>
+              <span class="v"><span class="redacted sm" aria-hidden="true"></span></span>
+            </div>
+            <div class="lrow">
+              <span class="k">Monto</span>
+              <span class="v"><span class="redacted sm" aria-hidden="true"></span></span>
+            </div>
+            <div class="lrow">
+              <span class="k">Cumplimiento KYC</span>
+              <span class="v verified">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                verificado
+              </span>
+            </div>
+            <div class="lrow">
+              <span class="k">Nullifier</span>
+              <span class="v mono" style="color:var(--champagne)">0x12225192…9664849</span>
+            </div>
+            <div class="ledger-foot">
+              <span class="proof">■</span> prueba UltraHonk verificada en la EVM de Nibiru · 2 533 882 gas
+            </div>
+          </div>
+        </div>
+
+        <div class="wrap">
+          <div class="metrics reveal">
+            <div class="metric"><div class="val">2.53M</div><div class="lab">gas por verificación on-chain</div></div>
+            <div class="metric"><div class="val">~0.35 s</div><div class="lab">prueba generada en el navegador</div></div>
+            <div class="metric"><div class="val">100%</div><div class="lab">proving del lado del cliente</div></div>
+            <div class="metric"><div class="val">0</div><div class="lab">identidad expuesta en cadena</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TENSIÓN / PROBLEMA -->
+      <section class="band alt" id="porque">
+        <div class="wrap split">
+          <div class="reveal">
+            <p class="eyebrow">La tensión</p>
+            <p class="lede">
+              El capital institucional exige dos cosas que hoy se excluyen:
+              cumplimiento <em>verificable</em> y privacidad <em>operacional.</em>
+            </p>
+          </div>
+          <div class="reveal">
+            <p>
+              En DeFi público cada depósito expone identidad, tamaño de posición
+              y estrategia. Los pools «permisionados» resuelven el cumplimiento
+              revelando la identidad al operador — justo lo que una mesa OTC no
+              puede aceptar.
+            </p>
+            <p style="color:var(--ivory)">
+              NoirLend rompe esa disyuntiva: la institución prueba que pertenece
+              a la lista blanca de un emisor KYC mediante una prueba de
+              conocimiento cero, y su capital se enruta a la liquidez que ya
+              existe en Nibiru. Nadie ve quién es. Todos verifican que cumple.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CÓMO FUNCIONA -->
+      <section class="band" id="como">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow">Cómo funciona</p>
+            <h2>Tres pasos. El secreto nunca sale de tu navegador.</h2>
+            <p>Un flujo criptográfico ordenado: se prueba localmente, se verifica en cadena, se enruta el capital.</p>
+          </div>
+          <div class="steps reveal">
+            <div class="step">
+              <span class="num">01</span>
+              <div>
+                <h3>Prueba en el navegador</h3>
+                <p>La institución genera localmente una prueba UltraHonk (circuito Noir) de que su credencial está en el Árbol de Merkle del emisor KYC. La clave secreta jamás se transmite.</p>
+                <span class="tag">noir · bb.js · Web Worker · ~0.35 s · 6 848 bytes</span>
+              </div>
+            </div>
+            <div class="step">
+              <span class="num">02</span>
+              <div>
+                <h3>Verificación en la EVM de Nibiru</h3>
+                <p>El contrato verificador — autogenerado por Noir — valida la prueba con los precompilados BN254 de Nibiru y consume un nullifier de un solo uso por época. Reenviar la misma prueba revierte: el doble uso es imposible.</p>
+                <span class="tag">HonkVerifier · precompiles BN254 · nullifier anti-replay</span>
+              </div>
+            </div>
+            <div class="step">
+              <span class="num">03</span>
+              <div>
+                <h3>Capital enrutado a los mercados</h3>
+                <p>Con la prueba aceptada, el capital fluye a los pools de préstamo existentes de Nibiru. NoirLend no reinventa DeFi: es la capa de privacidad que le faltaba a la liquidez que ya está ahí.</p>
+                <span class="tag">Router → LayerBank · Health Factor vía x/oracle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIFERENCIADORES -->
+      <section class="band alt">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow">Por qué es distinto</p>
+            <h2>Privacidad demostrable, ingresos nativos del protocolo.</h2>
+          </div>
+          <div class="cards">
+            <div class="card reveal">
+              <span class="ic">Divulgación selectiva</span>
+              <h3>Cumplimiento sin identidad</h3>
+              <p>Se prueba la pertenencia a una lista blanca KYC sin revelar cuál entrada de la lista eres. Cumplimiento FATF-compatible, anonimato total frente al resto del mercado.</p>
+            </div>
+            <div class="card reveal">
+              <span class="ic">Anti-replay</span>
+              <h3>Imposible de reutilizar</h3>
+              <p>Cada prueba queda ligada a tu dirección, activo, monto y cadena. Una prueba interceptada en el mempool es inservible para cualquier otro. Nullifiers de un solo uso por época.</p>
+            </div>
+            <div class="card reveal">
+              <span class="ic">MultiVM · x/devgas</span>
+              <h3>Ingresos sin token propio</h3>
+              <p>El registro de cumplimiento vive en la Wasm VM de Nibiru: cada operación devuelve el 50% de sus fees a la tesorería vía <span class="mono">x/devgas</span>. Un modelo que ninguna cadena multichain puede replicar.</p>
+            </div>
+            <div class="card reveal">
+              <span class="ic">No fragmenta</span>
+              <h3>Liquidez que ya existe</h3>
+              <p>El capital se enruta a los money markets de Nibiru — no a pools propios aislados. NoirLend es un embudo de TVL institucional hacia el ecosistema, no un competidor de él.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CASOS DE USO -->
+      <section class="band">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow">Para quién</p>
+            <h2>Capital que no podía entrar. Ahora entra.</h2>
+          </div>
+          <div class="uses">
+            <div class="use reveal">
+              <span class="role">Fondos</span>
+              <p>Despliegan capital en DeFi sin telegrafiar posiciones ni estrategia a competidores que leen la cadena.</p>
+            </div>
+            <div class="use reveal">
+              <span class="role">Mesas OTC</span>
+              <p>Operan con cumplimiento verificable frente al regulador sin exponer su identidad al operador de ningún pool.</p>
+            </div>
+            <div class="use reveal">
+              <span class="role">Tesorerías de DAOs</span>
+              <p>Ponen a trabajar reservas con privacidad institucional, manteniendo la trazabilidad de cumplimiento que exige su gobernanza.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVIDENCIA ON-CHAIN -->
+      <section class="band alt" id="evidencia">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="eyebrow">No lo decimos — está en cadena</p>
+            <h2>El flujo completo, verificado en Nibiru testnet-2.</h2>
+            <p>Prueba real generada en el navegador, verificada on-chain, con el replay rechazado. Transacciones públicas, reproducibles desde el repo.</p>
+          </div>
+          <div class="evidence reveal">
+            <div class="ev-head">
+              <span class="chain">Nibiru testnet-2 · chain id 6911</span>
+              <span class="mono" style="font-size:0.76rem;color:var(--ivory-faint)">gateway 0x416B…6dEe · verifier 0x20d7…8799</span>
+            </div>
+            <div class="ev-rows">
+              <div class="ev-row">
+                <span class="what">Depósito con prueba ZK verificada</span>
+                <span class="gas">2 533 882 gas</span>
+                <span class="st ok">✓ éxito</span>
+              </div>
+              <div class="ev-row">
+                <span class="what">Replay del mismo nullifier</span>
+                <span class="gas">revertido on-chain</span>
+                <span class="st rev">✕ rechazado</span>
+              </div>
+              <div class="ev-row">
+                <span class="what">Retiro a la dirección verificada</span>
+                <span class="gas">71 508 gas</span>
+                <span class="st ok">✓ éxito</span>
+              </div>
+            </div>
+            <div class="ev-foot">
+              tx depósito <a href="https://testnet.nibiscan.io/tx/0xd06b503d9ea85bd0c8479173beea35278d7d3238ff45324a512a844810507b84" target="_blank" rel="noopener noreferrer">0xd06b503d…10507b84</a>
+            </div>
+          </div>
+          <div class="tests reveal">
+            <span class="pill"><b>58</b> tests Foundry · fuzz + invariantes</span>
+            <span class="pill"><b>0</b> hallazgos Slither</span>
+            <span class="pill"><b>15</b> tests CosmWasm</span>
+            <span class="pill"><b>11</b> tests del circuito ZK</span>
+            <span class="pill">Apache-2.0 · CI de 4 stacks</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ECOSISTEMA -->
+      <section class="band">
+        <div class="wrap split">
+          <div class="reveal">
+            <p class="eyebrow">Construido sobre Nibiru</p>
+            <p class="lede">No reinventamos DeFi. Componemos lo que Nibiru ya hace <em>excepcional.</em></p>
+          </div>
+          <div class="reveal">
+            <div class="eco">
+              <span class="node"><b>Nibiru EVM</b> · verificación BN254</span>
+              <span class="node"><b>Wasm VM</b> · registro + x/devgas</span>
+              <span class="node"><b>LayerBank</b> · liquidez destino</span>
+              <span class="node"><b>x/oracle</b> · Health Factor</span>
+              <span class="node"><b>Noir</b> · circuito UltraHonk</span>
+              <span class="node">compatible con emisores <b>zkMe / Keyring</b></span>
+            </div>
+            <p style="color:var(--ivory-faint);font-size:0.86rem;margin-top:1.3rem">
+              Verificación en la EVM (precompilados BN254) + lógica en CosmWasm
+              (para capturar fees) + interop MultiVM nativa, sin puentes.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <section class="cta-band">
+        <div class="wrap">
+          <p class="eyebrow reveal" style="justify-content:center">La puerta de entrada del capital institucional a Nibiru</p>
+          <h2 class="reveal">Prueba que cumples.<br />No <em>quién</em> eres.</h2>
+          <p class="reveal">El código es abierto, las métricas son reproducibles y el gateway ya está vivo en testnet.</p>
+          <div class="hero-cta reveal">
+            <a class="btn btn-primary" href="https://github.com/zzzbedream/noirlend" target="_blank" rel="noopener noreferrer">Ver el código →</a>
+            <a class="btn btn-ghost" href="https://testnet.nibiscan.io/address/0x416B8855BEEB01F460b66F898A43A0b3f7eF6dEe" target="_blank" rel="noopener noreferrer">Contratos en el explorer</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <span class="wordmark"><b>Noir</b><span class="l">Lend</span></span>
+        <div class="foot-links">
+          <a href="#como">Cómo funciona</a>
+          <a href="#evidencia">Evidencia on-chain</a>
+          <a href="https://github.com/zzzbedream/noirlend" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://testnet.nibiscan.io/address/0x416B8855BEEB01F460b66F898A43A0b3f7eF6dEe" target="_blank" rel="noopener noreferrer">Explorer</a>
+        </div>
+        <span class="note">El secreto de tu credencial nunca sale de tu navegador.</span>
+      </div>
+    </footer>
+
+    <script>
+      // Toggle de tema (persiste elección; respeta la preferencia del SO por defecto)
+      (function () {
+        var root = document.documentElement;
+        var saved = null;
+        try { saved = localStorage.getItem("nl-theme"); } catch (e) {}
+        if (saved) root.setAttribute("data-theme", saved);
+        document.getElementById("theme").addEventListener("click", function () {
+          var cur = root.getAttribute("data-theme");
+          if (!cur) {
+            cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          var next = cur === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("nl-theme", next); } catch (e) {}
+        });
+      })();
+
+      // Reveal on scroll (respeta reduced-motion)
+      (function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var els = document.querySelectorAll(".reveal");
+        if (reduce || !("IntersectionObserver" in window)) {
+          els.forEach(function (el) { el.classList.add("in"); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.14 });
+        els.forEach(function (el) { if (!el.classList.contains("in")) io.observe(el); });
+      })();
+    </script>
+  </body>
+</html>
