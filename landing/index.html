@@ -1,49 +1,49 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NoirLend · Liquidez institucional con privacidad ZK sobre Nibiru</title>
+    <title>NoirLend · Institutional liquidity with ZK privacy on Nibiru</title>
     <meta
       name="description"
-      content="NoirLend permite a fondos, mesas OTC y tesorerías de DAOs usar la liquidez de Nibiru probando su cumplimiento KYC con una prueba de conocimiento cero — sin revelar identidad, posiciones ni historial."
+      content="NoirLend lets funds, OTC desks, and DAO treasuries tap Nibiru's liquidity by proving KYC compliance with a zero-knowledge proof — without revealing identity, positions, or history."
     />
     <style>
       /* ─────────────────────────────────────────────────────────────
-         NoirLend — landing «noir / divulgación selectiva»
-         Ink-dark editorial finance. Un solo acento champán = verdad.
+         NoirLend — landing «noir / selective disclosure»
+         Ink-dark editorial finance. A single champagne accent = truth.
          ───────────────────────────────────────────────────────────── */
 
       :root {
         color-scheme: dark;
 
-        /* Grounds — tinta fría, sesgo azul (neutro elegido) */
+        /* Grounds — cold ink, blue bias (a chosen neutral) */
         --ink: #060608;
         --ink-2: #0a0a10;
         --ink-raise: #101018;
         --ink-raise-2: #16161f;
 
-        /* Tinta / texto — ivory cálido (papel) */
+        /* Ink / text — warm ivory (paper) */
         --ivory: #ece7db;
         --ivory-dim: #a8a192;
         --ivory-faint: #6c6659;
 
-        /* Acento — champán/oro viejo. Reservado a verdad, verificación, acción. */
+        /* Accent — champagne/old gold. Reserved for truth, verification, action. */
         --champagne: #d8bd7e;
         --champagne-bright: #f1e1b2;
         --champagne-deep: #9a8350;
         --champagne-glow: rgba(216, 189, 126, 0.16);
 
-        /* Semánticos (no son el acento) */
+        /* Semantic (not the accent) */
         --jade: #6cc39c;
         --garnet: #d88a80;
 
-        /* Estructura */
+        /* Structure */
         --line: rgba(236, 231, 219, 0.09);
         --line-strong: rgba(236, 231, 219, 0.17);
         --line-gold: rgba(216, 189, 126, 0.38);
 
-        /* Redacción — bloque que oculta */
+        /* Redaction — the block that conceals */
         --redact: repeating-linear-gradient(
           100deg,
           #1c1c26 0 10px,
@@ -63,7 +63,7 @@
         --ease: cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      /* Variante luxury-papel (light) — no es una inversión ingenua */
+      /* Light luxury-paper variant — not a naive invert */
       :root[data-theme="light"] {
         color-scheme: light;
         --ink: #f3efe6;
@@ -142,7 +142,7 @@
         overflow-x: hidden;
       }
 
-      /* Grano cinematográfico sutil (SVG inline, sin request externo) */
+      /* Subtle cinematic grain (inline SVG, no external request) */
       body::before {
         content: "";
         position: fixed;
@@ -313,12 +313,12 @@
       .hero-sub {
         color: var(--ivory-dim);
         font-size: clamp(1.02rem, 0.98rem + 0.3vw, 1.2rem);
-        max-width: 34ch;
+        max-width: 40ch;
         margin: 1.5rem 0 0;
       }
       .hero-cta { display: flex; gap: 0.9rem; margin-top: 2.2rem; flex-wrap: wrap; }
 
-      /* Tarjeta libro-mayor: la tesis visual */
+      /* Ledger card: the visual thesis */
       .ledger {
         background: linear-gradient(180deg, var(--ink-raise), var(--ink-2));
         border: 1px solid var(--line);
@@ -373,7 +373,7 @@
       }
       .ledger-foot .proof { color: var(--champagne); }
 
-      /* ── Barra de métricas ───────────────────────────────────────── */
+      /* ── Metrics bar ─────────────────────────────────────────────── */
       .metrics {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -395,7 +395,7 @@
         text-transform: uppercase; color: var(--ivory-faint); margin-top: 0.3rem;
       }
 
-      /* ── Secciones ───────────────────────────────────────────────── */
+      /* ── Sections ────────────────────────────────────────────────── */
       section.band { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
       section.band.alt { background: var(--ink-2); border-block: 1px solid var(--line); }
       .sec-head { max-width: 60ch; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
@@ -406,14 +406,14 @@
         font-family: var(--font-display);
         font-size: clamp(1.35rem, 1.05rem + 1.4vw, 2.1rem);
         line-height: 1.35;
-        max-width: 24ch;
+        max-width: 26ch;
       }
       .lede em { font-style: italic; color: var(--champagne-bright); }
       .lede + p { color: var(--ivory-dim); margin-top: 1.4rem; max-width: 52ch; }
       .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
       @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
 
-      /* Flujo de 3 pasos (secuencia real → numeración justificada) */
+      /* 3-step flow (a real sequence → numbering is justified) */
       .steps { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
       .step { background: var(--ink-raise); padding: 1.6rem 1.7rem; display: grid; grid-template-columns: auto 1fr; gap: 1.3rem; align-items: start; }
       .step .num { font-family: var(--font-mono); font-size: 0.82rem; color: var(--champagne); border: 1px solid var(--line-gold); border-radius: 8px; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; }
@@ -421,7 +421,7 @@
       .step p { color: var(--ivory-dim); margin: 0.45rem 0 0; font-size: 0.95rem; }
       .step .tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ivory-faint); margin-top: 0.6rem; display: inline-block; }
 
-      /* Cards de diferenciadores */
+      /* Differentiator cards */
       .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
       @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
       .card {
@@ -436,14 +436,14 @@
       .card h3 { font-size: 1.22rem; margin: 0.9rem 0 0; }
       .card p { color: var(--ivory-dim); margin: 0.6rem 0 0; font-size: 0.94rem; }
 
-      /* Casos de uso */
+      /* Use cases */
       .uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
       @media (max-width: 760px) { .uses { grid-template-columns: 1fr; } }
       .use { border: 1px solid var(--line); border-radius: 15px; padding: 1.5rem; background: var(--ink-raise); }
       .use .role { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--ivory); }
       .use p { color: var(--ivory-dim); font-size: 0.92rem; margin: 0.7rem 0 0; }
 
-      /* Evidencia on-chain */
+      /* On-chain evidence */
       .evidence { border: 1px solid var(--line-gold); border-radius: 18px; overflow: hidden; background: var(--ink-2); }
       .ev-head { padding: 1.4rem 1.6rem; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
       .ev-head .chain { font-family: var(--font-mono); font-size: 0.78rem; color: var(--champagne); }
@@ -462,12 +462,12 @@
       .pill { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; color: var(--ivory-dim); border: 1px solid var(--line); border-radius: 999px; padding: 0.4em 0.9em; }
       .pill b { color: var(--jade); font-weight: 500; }
 
-      /* Ecosistema */
+      /* Ecosystem */
       .eco { display: flex; flex-wrap: wrap; gap: 0.8rem; }
       .eco .node { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ivory-dim); border: 1px solid var(--line); border-radius: 10px; padding: 0.7em 1.1em; display: inline-flex; align-items: center; gap: 0.55em; }
       .eco .node b { color: var(--champagne); font-weight: 500; }
 
-      /* CTA final */
+      /* Final CTA */
       .cta-band { text-align: center; padding: clamp(4rem, 9vw, 7rem) 0; }
       .cta-band h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.08; }
       .cta-band h2 em { font-style: italic; color: var(--champagne-bright); }
@@ -498,15 +498,15 @@
     <header class="nav">
       <div class="wrap nav-inner">
         <span class="wordmark"><b>Noir</b><span class="l">Lend</span></span>
-        <nav class="nav-links" aria-label="Principal">
-          <a class="navlink" href="#como">Cómo funciona</a>
-          <a class="navlink" href="#porque">Diferencia</a>
-          <a class="navlink" href="#evidencia">En vivo</a>
+        <nav class="nav-links" aria-label="Main">
+          <a class="navlink" href="#how">How it works</a>
+          <a class="navlink" href="#why">Why different</a>
+          <a class="navlink" href="#evidence">Live</a>
           <a class="navlink" href="https://github.com/zzzbedream/noirlend" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <button class="icon-btn" id="theme" aria-label="Cambiar tema" title="Cambiar tema">
+          <button class="icon-btn" id="theme" aria-label="Toggle theme" title="Toggle theme">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
           </button>
-          <a class="btn btn-primary" href="/app" target="_blank" rel="noopener noreferrer">Abrir la app</a>
+          <a class="btn btn-primary" href="/app" target="_blank" rel="noopener noreferrer">Launch app</a>
         </nav>
       </div>
     </header>
@@ -516,43 +516,43 @@
       <section class="hero">
         <div class="wrap hero-grid">
           <div class="reveal in">
-            <span class="status-chip"><span class="dot"></span>Vivo en Nibiru testnet-2</span>
-            <p class="eyebrow">Gateway de liquidez institucional · Nibiru</p>
-            <h1>Cumplimiento probado.<br />Identidad <em>reservada.</em></h1>
+            <span class="status-chip"><span class="dot"></span>Live on Nibiru testnet-2</span>
+            <p class="eyebrow">Institutional liquidity gateway · Nibiru</p>
+            <h1>Compliance, proven.<br />Identity, <em>reserved.</em></h1>
             <p class="hero-sub">
-              Los fondos entran a los mercados de préstamo de Nibiru demostrando
-              su KYC con una prueba de conocimiento cero — sin revelar quiénes
-              son, cuánto mueven, ni su historial.
+              Funds enter Nibiru's lending markets by proving their KYC with a
+              zero-knowledge proof — without revealing who they are, how much
+              they move, or their history.
             </p>
             <div class="hero-cta">
-              <a class="btn btn-primary" href="/app" target="_blank" rel="noopener noreferrer">Abrir la app →</a>
-              <a class="btn btn-ghost" href="#evidencia">Ver la prueba on-chain</a>
+              <a class="btn btn-primary" href="/app" target="_blank" rel="noopener noreferrer">Launch the app →</a>
+              <a class="btn btn-ghost" href="#evidence">See the on-chain proof</a>
             </div>
           </div>
 
-          <!-- Tarjeta libro-mayor: la tesis visual (divulgación selectiva) -->
-          <div class="ledger reveal in" role="img" aria-label="Registro de un depósito: la identidad de la institución aparece redactada mientras el cumplimiento se verifica on-chain.">
+          <!-- Ledger card: the visual thesis (selective disclosure) -->
+          <div class="ledger reveal in" role="img" aria-label="A deposit record: the institution's identity is redacted while compliance is verified on-chain.">
             <div class="ledger-head">
-              <span class="t">Depósito institucional</span>
-              <span class="n">bloque #8 644 621</span>
+              <span class="t">Institutional deposit</span>
+              <span class="n">block #8 644 621</span>
             </div>
             <div class="lrow">
-              <span class="k">Institución</span>
+              <span class="k">Institution</span>
               <span class="v"><span class="redacted" aria-hidden="true"></span></span>
             </div>
             <div class="lrow">
-              <span class="k">Historial</span>
+              <span class="k">History</span>
               <span class="v"><span class="redacted sm" aria-hidden="true"></span></span>
             </div>
             <div class="lrow">
-              <span class="k">Monto</span>
+              <span class="k">Amount</span>
               <span class="v"><span class="redacted sm" aria-hidden="true"></span></span>
             </div>
             <div class="lrow">
-              <span class="k">Cumplimiento KYC</span>
+              <span class="k">KYC compliance</span>
               <span class="v verified">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                verificado
+                verified
               </span>
             </div>
             <div class="lrow">
@@ -560,148 +560,149 @@
               <span class="v mono" style="color:var(--champagne)">0x12225192…9664849</span>
             </div>
             <div class="ledger-foot">
-              <span class="proof">■</span> prueba UltraHonk verificada en la EVM de Nibiru · 2 533 882 gas
+              <span class="proof">■</span> UltraHonk proof verified on Nibiru's EVM · 2,533,882 gas
             </div>
           </div>
         </div>
 
         <div class="wrap">
           <div class="metrics reveal">
-            <div class="metric"><div class="val">2.53M</div><div class="lab">gas por verificación on-chain</div></div>
-            <div class="metric"><div class="val">~0.35 s</div><div class="lab">prueba generada en el navegador</div></div>
-            <div class="metric"><div class="val">100%</div><div class="lab">proving del lado del cliente</div></div>
-            <div class="metric"><div class="val">0</div><div class="lab">identidad expuesta en cadena</div></div>
+            <div class="metric"><div class="val">2.53M</div><div class="lab">gas per on-chain verification</div></div>
+            <div class="metric"><div class="val">~0.35 s</div><div class="lab">proof generated in the browser</div></div>
+            <div class="metric"><div class="val">100%</div><div class="lab">client-side proving</div></div>
+            <div class="metric"><div class="val">0</div><div class="lab">identity exposed on-chain</div></div>
           </div>
         </div>
       </section>
 
-      <!-- TENSIÓN / PROBLEMA -->
-      <section class="band alt" id="porque">
+      <!-- TENSION / PROBLEM -->
+      <section class="band alt" id="why">
         <div class="wrap split">
           <div class="reveal">
-            <p class="eyebrow">La tensión</p>
+            <p class="eyebrow">The tension</p>
             <p class="lede">
-              El capital institucional exige dos cosas que hoy se excluyen:
-              cumplimiento <em>verificable</em> y privacidad <em>operacional.</em>
+              Institutional capital demands two things that are mutually
+              exclusive today: <em>verifiable</em> compliance and
+              <em>operational</em> privacy.
             </p>
           </div>
           <div class="reveal">
             <p>
-              En DeFi público cada depósito expone identidad, tamaño de posición
-              y estrategia. Los pools «permisionados» resuelven el cumplimiento
-              revelando la identidad al operador — justo lo que una mesa OTC no
-              puede aceptar.
+              In public DeFi, every deposit exposes identity, position size, and
+              strategy. "Permissioned" pools solve compliance by revealing the
+              institution's identity to the operator — exactly what an OTC desk
+              cannot accept.
             </p>
             <p style="color:var(--ivory)">
-              NoirLend rompe esa disyuntiva: la institución prueba que pertenece
-              a la lista blanca de un emisor KYC mediante una prueba de
-              conocimiento cero, y su capital se enruta a la liquidez que ya
-              existe en Nibiru. Nadie ve quién es. Todos verifican que cumple.
+              NoirLend breaks that trade-off: the institution proves it belongs
+              to a KYC issuer's whitelist with a zero-knowledge proof, and its
+              capital routes into the liquidity that already exists on Nibiru.
+              Nobody sees who it is. Everyone verifies that it complies.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- CÓMO FUNCIONA -->
-      <section class="band" id="como">
+      <!-- HOW IT WORKS -->
+      <section class="band" id="how">
         <div class="wrap">
           <div class="sec-head reveal">
-            <p class="eyebrow">Cómo funciona</p>
-            <h2>Tres pasos. El secreto nunca sale de tu navegador.</h2>
-            <p>Un flujo criptográfico ordenado: se prueba localmente, se verifica en cadena, se enruta el capital.</p>
+            <p class="eyebrow">How it works</p>
+            <h2>Three steps. The secret never leaves your browser.</h2>
+            <p>An ordered cryptographic flow: prove locally, verify on-chain, route the capital.</p>
           </div>
           <div class="steps reveal">
             <div class="step">
               <span class="num">01</span>
               <div>
-                <h3>Prueba en el navegador</h3>
-                <p>La institución genera localmente una prueba UltraHonk (circuito Noir) de que su credencial está en el Árbol de Merkle del emisor KYC. La clave secreta jamás se transmite.</p>
-                <span class="tag">noir · bb.js · Web Worker · ~0.35 s · 6 848 bytes</span>
+                <h3>Prove in the browser</h3>
+                <p>The institution generates an UltraHonk proof (Noir circuit) locally, showing its credential is in the KYC issuer's Merkle tree. The secret key is never transmitted.</p>
+                <span class="tag">noir · bb.js · Web Worker · ~0.35 s · 6,848 bytes</span>
               </div>
             </div>
             <div class="step">
               <span class="num">02</span>
               <div>
-                <h3>Verificación en la EVM de Nibiru</h3>
-                <p>El contrato verificador — autogenerado por Noir — valida la prueba con los precompilados BN254 de Nibiru y consume un nullifier de un solo uso por época. Reenviar la misma prueba revierte: el doble uso es imposible.</p>
-                <span class="tag">HonkVerifier · precompiles BN254 · nullifier anti-replay</span>
+                <h3>Verification on Nibiru's EVM</h3>
+                <p>The verifier contract — auto-generated by Noir — validates the proof with Nibiru's BN254 precompiles and consumes a single-use nullifier per epoch. Replaying the same proof reverts: double-spending is impossible.</p>
+                <span class="tag">HonkVerifier · BN254 precompiles · anti-replay nullifier</span>
               </div>
             </div>
             <div class="step">
               <span class="num">03</span>
               <div>
-                <h3>Capital enrutado a los mercados</h3>
-                <p>Con la prueba aceptada, el capital fluye a los pools de préstamo existentes de Nibiru. NoirLend no reinventa DeFi: es la capa de privacidad que le faltaba a la liquidez que ya está ahí.</p>
-                <span class="tag">Router → LayerBank · Health Factor vía x/oracle</span>
+                <h3>Capital routed to the markets</h3>
+                <p>Once the proof is accepted, capital flows into Nibiru's existing lending pools. NoirLend doesn't reinvent DeFi: it's the privacy layer the liquidity already there was missing.</p>
+                <span class="tag">Router → LayerBank · Health Factor via x/oracle</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- DIFERENCIADORES -->
+      <!-- DIFFERENTIATORS -->
       <section class="band alt">
         <div class="wrap">
           <div class="sec-head reveal">
-            <p class="eyebrow">Por qué es distinto</p>
-            <h2>Privacidad demostrable, ingresos nativos del protocolo.</h2>
+            <p class="eyebrow">Why it's different</p>
+            <h2>Demonstrable privacy, protocol-native revenue.</h2>
           </div>
           <div class="cards">
             <div class="card reveal">
-              <span class="ic">Divulgación selectiva</span>
-              <h3>Cumplimiento sin identidad</h3>
-              <p>Se prueba la pertenencia a una lista blanca KYC sin revelar cuál entrada de la lista eres. Cumplimiento FATF-compatible, anonimato total frente al resto del mercado.</p>
+              <span class="ic">Selective disclosure</span>
+              <h3>Compliance without identity</h3>
+              <p>You prove membership in a KYC whitelist without revealing which entry you are. FATF-compatible compliance, full anonymity to the rest of the market.</p>
             </div>
             <div class="card reveal">
               <span class="ic">Anti-replay</span>
-              <h3>Imposible de reutilizar</h3>
-              <p>Cada prueba queda ligada a tu dirección, activo, monto y cadena. Una prueba interceptada en el mempool es inservible para cualquier otro. Nullifiers de un solo uso por época.</p>
+              <h3>Impossible to reuse</h3>
+              <p>Every proof is bound to your address, asset, amount, and chain. A proof intercepted in the mempool is useless to anyone else. Single-use nullifiers per epoch.</p>
             </div>
             <div class="card reveal">
               <span class="ic">MultiVM · x/devgas</span>
-              <h3>Ingresos sin token propio</h3>
-              <p>El registro de cumplimiento vive en la Wasm VM de Nibiru: cada operación devuelve el 50% de sus fees a la tesorería vía <span class="mono">x/devgas</span>. Un modelo que ninguna cadena multichain puede replicar.</p>
+              <h3>Revenue without a token</h3>
+              <p>The compliance registry lives in Nibiru's Wasm VM: every operation returns 50% of its fees to the treasury via <span class="mono">x/devgas</span>. A model no multichain competitor can replicate.</p>
             </div>
             <div class="card reveal">
-              <span class="ic">No fragmenta</span>
-              <h3>Liquidez que ya existe</h3>
-              <p>El capital se enruta a los money markets de Nibiru — no a pools propios aislados. NoirLend es un embudo de TVL institucional hacia el ecosistema, no un competidor de él.</p>
+              <span class="ic">No fragmentation</span>
+              <h3>Liquidity that already exists</h3>
+              <p>Capital routes into Nibiru's money markets — not isolated pools of our own. NoirLend is a funnel of institutional TVL into the ecosystem, not a competitor to it.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- CASOS DE USO -->
+      <!-- USE CASES -->
       <section class="band">
         <div class="wrap">
           <div class="sec-head reveal">
-            <p class="eyebrow">Para quién</p>
-            <h2>Capital que no podía entrar. Ahora entra.</h2>
+            <p class="eyebrow">Who it's for</p>
+            <h2>Capital that couldn't enter. Now it can.</h2>
           </div>
           <div class="uses">
             <div class="use reveal">
-              <span class="role">Fondos</span>
-              <p>Despliegan capital en DeFi sin telegrafiar posiciones ni estrategia a competidores que leen la cadena.</p>
+              <span class="role">Funds</span>
+              <p>Deploy capital in DeFi without telegraphing positions or strategy to competitors who read the chain.</p>
             </div>
             <div class="use reveal">
-              <span class="role">Mesas OTC</span>
-              <p>Operan con cumplimiento verificable frente al regulador sin exponer su identidad al operador de ningún pool.</p>
+              <span class="role">OTC desks</span>
+              <p>Operate with compliance that's verifiable to the regulator, without exposing their identity to any pool operator.</p>
             </div>
             <div class="use reveal">
-              <span class="role">Tesorerías de DAOs</span>
-              <p>Ponen a trabajar reservas con privacidad institucional, manteniendo la trazabilidad de cumplimiento que exige su gobernanza.</p>
+              <span class="role">DAO treasuries</span>
+              <p>Put reserves to work with institutional privacy, keeping the compliance trail their governance requires.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- EVIDENCIA ON-CHAIN -->
-      <section class="band alt" id="evidencia">
+      <!-- ON-CHAIN EVIDENCE -->
+      <section class="band alt" id="evidence">
         <div class="wrap">
           <div class="sec-head reveal">
-            <p class="eyebrow">No lo decimos — está en cadena</p>
-            <h2>El flujo completo, verificado en Nibiru testnet-2.</h2>
-            <p>Prueba real generada en el navegador, verificada on-chain, con el replay rechazado. Transacciones públicas, reproducibles desde el repo.</p>
+            <p class="eyebrow">We don't claim it — it's on-chain</p>
+            <h2>The full flow, verified on Nibiru testnet-2.</h2>
+            <p>A real proof generated in the browser, verified on-chain, with the replay rejected. Public, reproducible transactions from the repo.</p>
           </div>
           <div class="evidence reveal">
             <div class="ev-head">
@@ -710,68 +711,68 @@
             </div>
             <div class="ev-rows">
               <div class="ev-row">
-                <span class="what">Depósito con prueba ZK verificada</span>
-                <span class="gas">2 533 882 gas</span>
-                <span class="st ok">✓ éxito</span>
+                <span class="what">Deposit with a verified ZK proof</span>
+                <span class="gas">2,533,882 gas</span>
+                <span class="st ok">✓ success</span>
               </div>
               <div class="ev-row">
-                <span class="what">Replay del mismo nullifier</span>
-                <span class="gas">revertido on-chain</span>
-                <span class="st rev">✕ rechazado</span>
+                <span class="what">Replay of the same nullifier</span>
+                <span class="gas">reverted on-chain</span>
+                <span class="st rev">✕ rejected</span>
               </div>
               <div class="ev-row">
-                <span class="what">Retiro a la dirección verificada</span>
-                <span class="gas">71 508 gas</span>
-                <span class="st ok">✓ éxito</span>
+                <span class="what">Withdrawal to the verified address</span>
+                <span class="gas">71,508 gas</span>
+                <span class="st ok">✓ success</span>
               </div>
             </div>
             <div class="ev-foot">
-              tx depósito <a href="https://testnet.nibiscan.io/tx/0xd06b503d9ea85bd0c8479173beea35278d7d3238ff45324a512a844810507b84" target="_blank" rel="noopener noreferrer">0xd06b503d…10507b84</a>
+              deposit tx <a href="https://testnet.nibiscan.io/tx/0xd06b503d9ea85bd0c8479173beea35278d7d3238ff45324a512a844810507b84" target="_blank" rel="noopener noreferrer">0xd06b503d…10507b84</a>
             </div>
           </div>
           <div class="tests reveal">
-            <span class="pill"><b>58</b> tests Foundry · fuzz + invariantes</span>
-            <span class="pill"><b>0</b> hallazgos Slither</span>
-            <span class="pill"><b>15</b> tests CosmWasm</span>
-            <span class="pill"><b>11</b> tests del circuito ZK</span>
-            <span class="pill">Apache-2.0 · CI de 4 stacks</span>
+            <span class="pill"><b>58</b> Foundry tests · fuzz + invariants</span>
+            <span class="pill"><b>0</b> Slither findings</span>
+            <span class="pill"><b>15</b> CosmWasm tests</span>
+            <span class="pill"><b>11</b> ZK circuit tests</span>
+            <span class="pill">Apache-2.0 · 4-stack CI</span>
           </div>
         </div>
       </section>
 
-      <!-- ECOSISTEMA -->
+      <!-- ECOSYSTEM -->
       <section class="band">
         <div class="wrap split">
           <div class="reveal">
-            <p class="eyebrow">Construido sobre Nibiru</p>
-            <p class="lede">No reinventamos DeFi. Componemos lo que Nibiru ya hace <em>excepcional.</em></p>
+            <p class="eyebrow">Built on Nibiru</p>
+            <p class="lede">We don't reinvent DeFi. We compose what Nibiru already does <em>exceptionally.</em></p>
           </div>
           <div class="reveal">
             <div class="eco">
-              <span class="node"><b>Nibiru EVM</b> · verificación BN254</span>
-              <span class="node"><b>Wasm VM</b> · registro + x/devgas</span>
-              <span class="node"><b>LayerBank</b> · liquidez destino</span>
+              <span class="node"><b>Nibiru EVM</b> · BN254 verification</span>
+              <span class="node"><b>Wasm VM</b> · registry + x/devgas</span>
+              <span class="node"><b>LayerBank</b> · destination liquidity</span>
               <span class="node"><b>x/oracle</b> · Health Factor</span>
-              <span class="node"><b>Noir</b> · circuito UltraHonk</span>
-              <span class="node">compatible con emisores <b>zkMe / Keyring</b></span>
+              <span class="node"><b>Noir</b> · UltraHonk circuit</span>
+              <span class="node">compatible with <b>zkMe / Keyring</b> issuers</span>
             </div>
             <p style="color:var(--ivory-faint);font-size:0.86rem;margin-top:1.3rem">
-              Verificación en la EVM (precompilados BN254) + lógica en CosmWasm
-              (para capturar fees) + interop MultiVM nativa, sin puentes.
+              Verification on the EVM (BN254 precompiles) + logic in CosmWasm
+              (to capture fees) + native MultiVM interop, no bridges.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- CTA FINAL -->
+      <!-- FINAL CTA -->
       <section class="cta-band">
         <div class="wrap">
-          <p class="eyebrow reveal" style="justify-content:center">La puerta de entrada del capital institucional a Nibiru</p>
-          <h2 class="reveal">Prueba que cumples.<br />No <em>quién</em> eres.</h2>
-          <p class="reveal">El código es abierto, las métricas son reproducibles y el gateway ya está vivo en testnet.</p>
+          <p class="eyebrow reveal" style="justify-content:center">The institutional capital gateway to Nibiru</p>
+          <h2 class="reveal">Prove that you comply.<br />Not <em>who</em> you are.</h2>
+          <p class="reveal">The code is open, the metrics are reproducible, and the gateway is already live on testnet.</p>
           <div class="hero-cta reveal">
-            <a class="btn btn-primary" href="https://github.com/zzzbedream/noirlend" target="_blank" rel="noopener noreferrer">Ver el código →</a>
-            <a class="btn btn-ghost" href="https://testnet.nibiscan.io/address/0x416B8855BEEB01F460b66F898A43A0b3f7eF6dEe" target="_blank" rel="noopener noreferrer">Contratos en el explorer</a>
+            <a class="btn btn-primary" href="https://github.com/zzzbedream/noirlend" target="_blank" rel="noopener noreferrer">See the code →</a>
+            <a class="btn btn-ghost" href="https://testnet.nibiscan.io/address/0x416B8855BEEB01F460b66F898A43A0b3f7eF6dEe" target="_blank" rel="noopener noreferrer">Contracts on the explorer</a>
           </div>
         </div>
       </section>
@@ -781,17 +782,17 @@
       <div class="wrap foot-inner">
         <span class="wordmark"><b>Noir</b><span class="l">Lend</span></span>
         <div class="foot-links">
-          <a href="#como">Cómo funciona</a>
-          <a href="#evidencia">Evidencia on-chain</a>
+          <a href="#how">How it works</a>
+          <a href="#evidence">On-chain evidence</a>
           <a href="https://github.com/zzzbedream/noirlend" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://testnet.nibiscan.io/address/0x416B8855BEEB01F460b66F898A43A0b3f7eF6dEe" target="_blank" rel="noopener noreferrer">Explorer</a>
         </div>
-        <span class="note">El secreto de tu credencial nunca sale de tu navegador.</span>
+        <span class="note">Your credential's secret never leaves your browser.</span>
       </div>
     </footer>
 
     <script>
-      // Toggle de tema (persiste elección; respeta la preferencia del SO por defecto)
+      // Theme toggle (persists the choice; respects OS preference by default)
       (function () {
         var root = document.documentElement;
         var saved = null;
@@ -808,7 +809,7 @@
         });
       })();
 
-      // Reveal on scroll (respeta reduced-motion)
+      // Reveal on scroll (respects reduced-motion)
       (function () {
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var els = document.querySelectorAll(".reveal");
