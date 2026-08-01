@@ -72,22 +72,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy
+      # La versión de Rust la fija contracts-wasm/rust-toolchain.toml (1.92.0);
+      # rustup instala el toolchain + clippy + target wasm32 automáticamente.
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: contracts-wasm
+      - name: Toolchain pineado
+        run: rustup show
+        working-directory: contracts-wasm
       - name: Clippy (warnings = errores)
         run: cargo clippy --all-targets -- -D warnings
         working-directory: contracts-wasm
       - name: Tests
         run: cargo test
         working-directory: contracts-wasm
-      - name: Build wasm
-        run: |
-          rustup target add wasm32-unknown-unknown
-          cargo build --release --target wasm32-unknown-unknown -p noirlend-registry
+      - name: Build wasm (target determinista)
+        run: cargo build --release --target wasm32-unknown-unknown -p noirlend-registry
         working-directory: contracts-wasm
 
   app:
@@ -103,11 +103,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Instalar nargo + compilar circuito (artefacto para el worker)
-        run: |
-          curl -sL https://raw.githubusercontent.com/noir-lang/noirup/main/install | bash
-          ~/.nargo/bin/noirup --version $NOIR_VERSION
-          echo "$HOME/.nargo/bin" >> $GITHUB_PATH
-          pnpm --filter @noirlend/scripts run build:circuit
+      # El artefacto del circuito (circuits/kyc_membership/target/kyc_membership.json)
+      # está committeado, así que el build de la app no necesita nargo.
       - name: Typecheck + build de producción
         run: pnpm --filter @noirlend/app run build

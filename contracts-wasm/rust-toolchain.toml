@@ -1,0 +1,8 @@
+# Toolchain pineado para builds reproducibles del contrato CosmWasm.
+# Un `stable` móvil (Rust > 1.92) rompe el linking a wasm32-unknown-unknown de
+# cosmwasm-std (símbolos de host db_read/addr_validate/abort sin resolver).
+# 1.92.0 es la versión verificada localmente y en el despliegue.
+[toolchain]
+channel = "1.92.0"
+components = ["clippy", "rustfmt"]
+targets = ["wasm32-unknown-unknown"]
